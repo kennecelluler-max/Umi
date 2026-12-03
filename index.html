@@ -149,7 +149,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h3 class="text-sm font-extrabold text-maroon-950 dark:text-maroon-100">Grafik Total & Arus Kas</h3>
-                            <p id="cashflow-period-subtitle" class="text-[11px] text-stone-400">Ringkasan arus kas 6 bulan terakhir</p>
+                            <p id="cashflow-period-subtitle" class="text-[11px] text-stone-400">Ringkasan arus kas 7 hari terakhir</p>
                         </div>
                         <span id="cashflow-net-badge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">+Rp 0</span>
                     </div>
@@ -231,6 +231,27 @@
                     <div id="offline-donut-container" class="flex flex-col sm:flex-row items-center gap-4"></div>
                 </div>
 
+                <!-- Ringkasan Cepat Diary & Kalender Haid Ummi -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="app.navigate('diary')" class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft text-left space-y-1.5 active:scale-98 transition-transform">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-base">📔</span>
+                            <span class="text-[10px] font-bold text-maroon-700 dark:text-amber-300">Buka →</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-maroon-950 dark:text-white pt-1">Diary Ummi</p>
+                        <p id="dash-diary-summary" class="text-[10px] text-stone-400 truncate">0 catatan harian tersimpan</p>
+                    </button>
+
+                    <button onclick="app.navigate('cycle')" class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft text-left space-y-1.5 active:scale-98 transition-transform">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 flex items-center justify-center text-base">🌸</span>
+                            <span class="text-[10px] font-bold text-maroon-700 dark:text-amber-300">Kalender →</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-maroon-950 dark:text-white pt-1">Siklus & Subur</p>
+                        <p id="dash-cycle-summary" class="text-[10px] text-stone-400 truncate">Atur tanggal haid terakhir</p>
+                    </button>
+                </div>
+
                 <!-- Mutasi Terbaru -->
                 <div class="bg-white dark:bg-[#230B12] rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft overflow-hidden">
                     <div class="px-4 py-3.5 border-b border-maroon-50 dark:border-maroon-900/40 flex items-center justify-between">
@@ -269,94 +290,242 @@
                         <input type="text" id="filter-search" oninput="app.renderTransactionsView()" placeholder="Cari catatan belanja / gaji..." class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-900 rounded-xl py-2 pl-9 pr-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-maroon-700">
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <select id="filter-account" onchange="app.renderTransactionsView()" class="bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-900 rounded-xl py-2 px-2.5 text-xs font-semibold focus:outline-none">
+                        <select id="filter-account" onchange="app.renderTransactionsView()" class="bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-900 rounded-xl px-3 py-2 text-xs font-semibold">
                             <option value="ALL">Semua Bank</option>
                         </select>
-                        <select id="filter-type" onchange="app.renderTransactionsView()" class="bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-900 rounded-xl py-2 px-2.5 text-xs font-semibold focus:outline-none">
+                        <select id="filter-type" onchange="app.renderTransactionsView()" class="bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-900 rounded-xl px-3 py-2 text-xs font-semibold">
                             <option value="ALL">Semua Jenis</option>
-                            <option value="EXPENSE">Pengeluaran (-)</option>
                             <option value="INCOME">Pemasukan (+)</option>
+                            <option value="EXPENSE">Pengeluaran (-)</option>
                             <option value="TRANSFER">Transfer (⇄)</option>
                         </select>
                     </div>
                 </div>
 
-                <div id="full-transactions-list" class="bg-white dark:bg-[#230B12] rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft divide-y divide-maroon-50 dark:divide-maroon-900/30 overflow-hidden"></div>
+                <div class="bg-white dark:bg-[#230B12] rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft overflow-hidden">
+                    <div id="full-transactions-list" class="divide-y divide-maroon-50 dark:divide-maroon-900/30"></div>
+                </div>
             </section>
 
-            <!-- ================= VIEW 4: ANGGARAN & KELUARGA + BACKUP ================= -->
+            <!-- ================= VIEW 4: ANGGARAN, KELUARGA & LISENSI PRO ================= -->
             <section id="view-budgets" class="view-section hidden space-y-5">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-extrabold text-maroon-950 dark:text-white">Anggaran Bulanan Ummi</h2>
-                            <p class="text-xs text-stone-400">Kontrol batas belanja tiap pos</p>
-                        </div>
-                        <button onclick="app.openBudgetModal()" class="px-3 py-1.5 rounded-xl bg-maroon-800 text-white text-xs font-bold">+ Atur Pagu</button>
-                    </div>
-                    <div id="budgets-list" class="space-y-3"></div>
-                </div>
-
-                <div class="space-y-3 pt-2">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-extrabold text-maroon-950 dark:text-white">Anggota Keluarga</h2>
-                            <p class="text-xs text-stone-400">Profil pemilik rekening & pencatat</p>
-                        </div>
-                        <button onclick="app.openMemberModal()" id="btn-add-member-main" class="px-3 py-1.5 rounded-xl bg-maroon-100 dark:bg-maroon-900/60 text-maroon-900 dark:text-maroon-200 text-xs font-bold">+ Anggota 🔒</button>
-                    </div>
-                    <div id="family-members-list" class="grid grid-cols-1 gap-3"></div>
-                </div>
-
-                <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-3">
-                    <h3 class="text-sm font-extrabold text-maroon-950 dark:text-white">Foto Logo & Cadangan Data</h3>
-                    <p class="text-[11px] text-stone-400">Ketuk foto logo di pojok kiri atas untuk memasang foto Ummi dari galeri HP (otomatis diperkecil & tersimpan offline).</p>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <label class="py-2.5 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-bold border border-amber-200/70 dark:border-amber-800/40 text-center cursor-pointer">
-                            Ganti Foto Logo
-                            <input type="file" accept="image/*" onchange="app.uploadLogoPhoto(event)" class="hidden">
-                        </label>
-                        <button onclick="app.resetLogoPhoto()" class="py-2.5 px-3 rounded-xl bg-stone-100 dark:bg-maroon-950/60 text-stone-600 dark:text-maroon-200 text-xs font-bold border border-stone-200/70 dark:border-maroon-900/50">
-                            Foto Default
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button onclick="app.exportCSV()" class="py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/60 dark:border-emerald-800/40">
-                            Unduh CSV (Excel)
-                        </button>
-                        <button onclick="app.backupJSON()" class="py-2.5 px-3 rounded-xl bg-maroon-50 dark:bg-maroon-900/40 text-maroon-800 dark:text-maroon-200 text-xs font-bold border border-maroon-200/60 dark:border-maroon-800/40">
-                            Backup JSON
-                        </button>
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-maroon-50 dark:border-maroon-900/40">
-                        <label class="text-xs font-bold text-maroon-700 dark:text-maroon-300 cursor-pointer underline">
-                            Pulihkan dari File JSON
-                            <input type="file" accept=".json" onchange="app.restoreJSON(event)" class="hidden">
-                        </label>
-                        <button onclick="app.openSettingsModal()" class="text-xs font-extrabold text-maroon-800 dark:text-amber-300">⚙ Buka Pengaturan Lengkap</button>
-                    </div>
-                </div>
-
-                <!-- Kartu Status Lisensi Jual Putus -->
-                <div id="license-banner-card" class="bg-gradient-to-br from-maroon-950 via-maroon-900 to-maroon-800 text-white p-4 rounded-3xl shadow-maroon border border-amber-300/30 space-y-3">
-                    <div class="flex items-center justify-between">
+                <!-- Kartu Lisensi PRO & Harga Promo -->
+                <div class="bg-gradient-to-br from-maroon-950 via-maroon-900 to-maroon-800 text-white p-5 rounded-3xl shadow-maroon border border-amber-300/25 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-maroon-950 text-[10px] font-extrabold uppercase tracking-wider">Lisensi Aplikasi</span>
-                        <span id="license-card-status" class="text-[11px] font-bold text-amber-200">Versi Gratis (Terbatas)</span>
+                        <span id="license-card-status" class="text-[11px] font-bold text-amber-200">Gratis</span>
                     </div>
-                    <p id="license-card-desc" class="text-xs text-maroon-100 leading-relaxed">Aktifkan <strong>Dompet Ummi PRO</strong> (sekali bayar selamanya) untuk membuka rekening tanpa batas, transaksi tak terbatas, dan ekspor laporan Excel/JSON.</p>
-                    <div class="flex items-center justify-between bg-black/25 px-3 py-2 rounded-xl border border-white/10">
-                        <span class="text-[10px] text-maroon-200">ID Perangkat Anda:</span>
-                        <span id="device-id-display" class="text-xs font-extrabold font-mono text-amber-300 tracking-wider">UMMI-0000-0000</span>
+
+                    <div id="promo-price-box" class="bg-black/20 rounded-2xl p-3 border border-amber-300/20 flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] text-amber-200 font-bold uppercase">Cukup Bayar 1 Kali • Aktif Selamanya</p>
+                            <div class="flex items-baseline gap-2 mt-0.5">
+                                <span class="text-xl font-extrabold font-mono text-amber-300">Rp 69.000</span>
+                                <span class="text-[11px] text-maroon-200 line-through font-mono">Rp 150.000</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold">HEMAT 54%</span>
                     </div>
-                    <button id="btn-open-activation" onclick="app.openActivationModal()" class="w-full py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-maroon-950 font-extrabold text-xs shadow-md transition-colors">
-                        🔑 Masukkan Kode Aktivasi PRO
-                    </button>
+
+                    <p id="license-card-desc" class="text-xs text-maroon-100 leading-relaxed">
+                        Hubungi WhatsApp Admin <strong>0838-2829-723</strong> untuk mendapatkan kode aktivasi PRO permanen di HP Anda.
+                    </p>
+
+                    <div class="bg-black/25 rounded-2xl p-3 border border-white/10 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] text-maroon-200 uppercase font-bold">ID Perangkat Permanen HP Anda</p>
+                                <p id="device-id-display" class="text-xs font-extrabold font-mono text-amber-300 mt-0.5">UMMI-0000-0000</p>
+                            </div>
+                            <button type="button" onclick="app.copyDeviceId()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold active:scale-95">Salin ID</button>
+                        </div>
+                        <p class="text-[10px] text-emerald-300/90 flex items-center gap-1 pt-1">
+                            <span>🛡️</span> <span id="storage-persist-badge">ID Perangkat Terkunci Hardware</span>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2">
+                        <button type="button" id="btn-wa-order-banner" onclick="app.orderProViaWhatsApp()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 transition-colors">
+                            <span>💬 Hubungi WA 08382829723 (Beli PRO)</span>
+                        </button>
+                        <button type="button" id="btn-open-activation" onclick="app.openActivationModal()" class="w-full py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-maroon-950 font-extrabold text-xs shadow-md transition-colors">
+                            🔑 Masukkan Kode Aktivasi PRO
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pagu Anggaran Bulanan -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-extrabold text-maroon-950 dark:text-white">Pagu Anggaran Bulanan</h2>
+                        <p class="text-xs text-stone-400">Kendali batas belanja kebutuhan keluarga</p>
+                    </div>
+                    <button onclick="app.openBudgetModal()" class="px-3.5 py-2 rounded-xl bg-maroon-800 text-white text-xs font-bold shadow-md">+ Atur Pagu</button>
+                </div>
+                <div id="budgets-list" class="space-y-3"></div>
+
+                <!-- Anggota Keluarga -->
+                <div class="pt-2 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-maroon-950 dark:text-white">Profil Anggota Keluarga</h3>
+                            <p class="text-[11px] text-stone-400">Kelola profil dan ikon masing-masing anggota</p>
+                        </div>
+                        <button id="btn-add-member-main" onclick="app.openMemberModal()" class="px-3 py-1.5 rounded-xl bg-maroon-100 dark:bg-maroon-900/50 text-maroon-800 dark:text-maroon-200 text-xs font-bold">+ Anggota</button>
+                    </div>
+                    <div id="family-members-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Ekspor & Backup Offline -->
+                <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-maroon-800 dark:text-maroon-300">Cadangan Data & Laporan</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="app.exportCSV()" class="py-2.5 px-3 rounded-xl bg-emerald-700 text-white text-xs font-bold">Ekspor Excel (CSV)</button>
+                        <button type="button" onclick="app.backupJSON()" class="py-2.5 px-3 rounded-xl bg-maroon-800 text-white text-xs font-bold">Backup JSON + Kunci</button>
+                    </div>
+                    <label class="block w-full py-2.5 px-3 rounded-xl bg-cream-50 dark:bg-[#16070B] border border-maroon-200 dark:border-maroon-800 text-center text-xs font-bold text-maroon-800 dark:text-amber-300 cursor-pointer">
+                        Pulihkan Data & Kunci dari JSON
+                        <input type="file" accept=".json" onchange="app.restoreJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 5: RUANGAN TERPADU DIARY & KALENDER HAID UMMI ================= -->
+            <section id="view-diary" class="view-section hidden space-y-4">
+                <div class="bg-gradient-to-br from-maroon-950 via-maroon-900 to-maroon-800 text-white p-5 rounded-3xl shadow-maroon border border-amber-200/15 space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-300/20 text-amber-200 text-[10px] font-bold uppercase tracking-wider">Ruang Pribadi Ummi</span>
+                            <h2 class="text-base font-extrabold mt-1">Diary, Kalender Haid & Subur</h2>
+                            <p id="diary-quota-subtitle" class="text-[11px] text-maroon-200 mt-0.5">Jurnal harian, catatan kalender & perkiraan lahir</p>
+                        </div>
+                    </div>
+
+                    <!-- Switcher Sub-Ruangan: Jurnal Diary vs Kalender Haid & Catatan Tanggal -->
+                    <div class="grid grid-cols-2 gap-1.5 p-1 bg-black/25 rounded-2xl border border-white/10">
+                        <button type="button" onclick="app.switchDiarySubTab('journal')" id="subtab-diary-journal" class="py-2 rounded-xl text-xs font-extrabold bg-amber-300 text-maroon-950 shadow-xs transition-all">📔 Jurnal Diary</button>
+                        <button type="button" onclick="app.switchDiarySubTab('calendar')" id="subtab-diary-calendar" class="py-2 rounded-xl text-xs font-bold text-maroon-100 transition-all">🌸 Kalender & Haid</button>
+                    </div>
+                </div>
+
+                <!-- SUB-RUANGAN A: JURNAL DIARY -->
+                <div id="diary-subpanel-journal" class="space-y-3.5">
+                    <div class="flex items-center justify-between px-1">
+                        <span id="diary-quota-badge" class="text-[11px] font-bold text-maroon-800 dark:text-amber-300">Kuota Diary: 0 / 30 Catatan (Gratis)</span>
+                        <span class="text-[10px] text-stone-400">PRO: Tak Terbatas ∞</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="diary-search" oninput="app.renderDiaryView()" placeholder="Cari judul atau isi diary..." class="w-full bg-white dark:bg-[#230B12] border border-maroon-100 dark:border-maroon-900/60 rounded-2xl py-2.5 pl-9 pr-3 text-xs font-medium shadow-soft focus:outline-none">
+                        </div>
+                        <button onclick="app.openDiaryModal()" class="px-3.5 py-2.5 rounded-2xl bg-maroon-800 text-white font-extrabold text-xs shadow-md active:scale-95 shrink-0">
+                            + Tulis
+                        </button>
+                    </div>
+
+                    <div id="diary-entries-list" class="space-y-3.5"></div>
+                </div>
+
+                <!-- SUB-RUANGAN B: KALENDER HAID, MASA SUBUR, HPL & CATATAN PER TANGGAL (PRO) -->
+                <div id="diary-subpanel-calendar" class="hidden space-y-4">
+                    <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xs font-extrabold text-maroon-950 dark:text-white">Ringkasan Siklus & Perkiraan Lahir</h3>
+                                <p class="text-[10px] text-stone-400">Catatan kalender & masa subur khusus PRO</p>
+                            </div>
+                            <button onclick="app.openCycleModal()" class="px-3 py-1.5 rounded-xl bg-maroon-800 text-white text-[11px] font-extrabold shadow-xs active:scale-95">
+                                ⚙ Atur Siklus
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-rose-50/80 dark:bg-rose-950/40 rounded-2xl p-2.5 border border-rose-100 dark:border-rose-900/40">
+                                <p class="text-[9px] text-rose-700 dark:text-rose-300 font-bold uppercase">Haid Berikutnya</p>
+                                <p id="cycle-next-period" class="text-[11px] font-extrabold font-mono text-maroon-950 dark:text-white mt-0.5">-</p>
+                            </div>
+                            <div class="bg-emerald-50/80 dark:bg-emerald-950/40 rounded-2xl p-2.5 border border-emerald-100 dark:border-emerald-900/40">
+                                <p class="text-[9px] text-emerald-700 dark:text-emerald-300 font-bold uppercase">Masa Subur 🔒</p>
+                                <p id="cycle-fertile-window" class="text-[11px] font-extrabold font-mono text-emerald-700 dark:text-emerald-300 mt-0.5">-</p>
+                            </div>
+                            <div class="bg-amber-50/90 dark:bg-amber-950/40 rounded-2xl p-2.5 border border-amber-200/70 dark:border-amber-800/40">
+                                <p class="text-[9px] text-amber-800 dark:text-amber-300 font-bold uppercase">Perkiraan Lahir</p>
+                                <p id="cycle-due-date" class="text-[11px] font-extrabold font-mono text-amber-900 dark:text-amber-200 mt-0.5">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Bulan Kalender -->
+                    <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-3">
+                        <div class="flex items-center justify-between">
+                            <button type="button" onclick="app.changeCycleMonth(-1)" class="w-8 h-8 rounded-xl bg-cream-100 dark:bg-[#16070B] text-maroon-900 dark:text-amber-300 font-extrabold">‹</button>
+                            <h3 id="cycle-calendar-month-label" class="text-sm font-extrabold text-maroon-950 dark:text-white">Desember 2026</h3>
+                            <button type="button" onclick="app.changeCycleMonth(1)" class="w-8 h-8 rounded-xl bg-cream-100 dark:bg-[#16070B] text-maroon-900 dark:text-amber-300 font-extrabold">›</button>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-stone-400">
+                            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                        </div>
+                        <div id="cycle-calendar-grid" class="grid grid-cols-7 gap-1.5 text-center"></div>
+
+                        <!-- Legenda Warna Kalender -->
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-maroon-50 dark:border-maroon-900/40 text-[10px] font-bold text-stone-600 dark:text-stone-300">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-rose-600"></span>Hari Haid / Estimasi</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-emerald-500"></span>Masa Subur (PRO)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-teal-600 ring-2 ring-amber-300"></span>Ovulasi (PRO)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-amber-400"></span>Perkiraan Lahir (HPL)</span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Catatan Kalender & Catatan Masa Subur (KHUSUS PRO) -->
+                    <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-3 relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-xs font-extrabold text-maroon-950 dark:text-amber-200 flex items-center gap-1.5">
+                                    <span>📝 Catatan Kalender & Masa Subur</span>
+                                    <span id="cal-pro-lock-pill" class="px-2 py-0.5 rounded-full bg-amber-300 text-maroon-950 text-[9px] font-extrabold">PRO ★</span>
+                                </h4>
+                                <p class="text-[11px] font-mono text-maroon-700 dark:text-amber-300 mt-0.5" id="selected-cal-date-label">-</p>
+                                <p id="selected-cal-status-badge" class="text-[10px] text-stone-400 mt-0.5">Ketuk tanggal mana saja pada kalender di atas</p>
+                            </div>
+                        </div>
+
+                        <!-- Banner Pengunci untuk Pengguna Gratis -->
+                        <div id="cal-pro-locked-overlay" class="p-3.5 rounded-2xl bg-maroon-950 text-white border border-amber-300/30 space-y-2 text-center">
+                            <p class="text-xs font-extrabold text-amber-300">🔒 Fitur Khusus Pengguna PRO</p>
+                            <p class="text-[11px] text-maroon-100 leading-relaxed">Catatan harian pada kalender haid serta catatan khusus fase masa subur & ovulasi hanya tersedia pada versi <strong>Dompet Ummi PRO</strong>.</p>
+                            <button type="button" onclick="app.openActivationModal()" class="w-full py-2.5 rounded-xl bg-amber-300 text-maroon-950 font-extrabold text-xs shadow-sm">Buka Fitur PRO (Rp 69.000 Sekali Bayar)</button>
+                        </div>
+
+                        <!-- Form Catatan Kalender & Catatan Subur (Aktif saat PRO) -->
+                        <div id="cal-pro-unlocked-form" class="hidden space-y-2.5">
+                            <div>
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-maroon-800 dark:text-amber-200 mb-1">Catatan Harian Kalender</label>
+                                <textarea id="calendar-date-note-input" rows="2" placeholder="Tulis kondisi tubuh, gejala haid, obat/vitamin, atau agenda tanggal ini..." class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-2xl px-3.5 py-2 text-xs leading-relaxed focus:outline-none focus:border-maroon-700"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">🌸 Catatan Masa Subur & Program Kehamilan</label>
+                                <textarea id="calendar-fertile-note-input" rows="2" placeholder="Catat suhu basal, tanda ovulasi, ikhtiar program hamil, atau catatan masa subur..." class="w-full bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl px-3.5 py-2 text-xs leading-relaxed focus:outline-none focus:border-emerald-600"></textarea>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <button type="button" onclick="app.deleteCalendarDateNote()" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 text-[11px] font-bold">Hapus Catatan</button>
+                                <button type="button" onclick="app.saveCalendarDateNote()" class="px-4 py-2 rounded-xl bg-maroon-800 text-white text-xs font-extrabold shadow-xs active:scale-95">Simpan Catatan PRO</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Rumus HPL -->
+                    <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-1.5">
+                        <h4 class="text-xs font-extrabold text-maroon-950 dark:text-amber-200">Info Perkiraan Hari Lahir (HPL)</h4>
+                        <p id="cycle-hpl-detail" class="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed"></p>
+                    </div>
                 </div>
             </section>
 
         </main>
 
-        <!-- ================= BOTTOM SMARTPHONE NAVIGATION BAR (5 SLOT SIMETRIS) ================= -->
+        <!-- ================= BOTTOM SMARTPHONE NAVIGATION BAR (5 IKON RAPI & SIMETRIS) ================= -->
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-[#1E0910]/95 backdrop-blur-xl border-t border-maroon-100 dark:border-maroon-900/60 shadow-nav z-40 px-2 h-18 grid grid-cols-5 items-center">
             <button onclick="app.navigate('dashboard')" data-nav="dashboard" class="nav-btn flex flex-col items-center justify-center py-2 text-maroon-800 dark:text-amber-300 transition-colors">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -368,16 +537,14 @@
                 <span class="text-[10px] font-semibold mt-1">Rekening</span>
             </button>
 
-            <!-- Center Floating Action Button (+) -->
-            <div class="flex justify-center">
-                <button onclick="app.openTransactionModal('EXPENSE')" class="relative -top-4 w-14 h-14 rounded-2xl bg-gradient-to-tr from-maroon-950 via-maroon-800 to-maroon-600 text-white shadow-maroon border-4 border-cream-50 dark:border-[#16070B] flex items-center justify-center active:scale-90 transition-transform" title="Catat Transaksi">
-                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
-                </button>
-            </div>
-
             <button onclick="app.navigate('transactions')" data-nav="transactions" class="nav-btn flex flex-col items-center justify-center py-2 text-stone-400 transition-colors">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
                 <span class="text-[10px] font-semibold mt-1">Mutasi</span>
+            </button>
+
+            <button onclick="app.navigate('diary')" data-nav="diary" class="nav-btn flex flex-col items-center justify-center py-2 text-stone-400 transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                <span class="text-[10px] font-semibold mt-1">Diary</span>
             </button>
 
             <button onclick="app.navigate('budgets')" data-nav="budgets" class="nav-btn flex flex-col items-center justify-center py-2 text-stone-400 transition-colors">
@@ -386,7 +553,13 @@
             </button>
         </nav>
 
-        <!-- ================= BOTTOM SHEET MODAL 1: CATAT / EDIT TRANSAKSI ================= -->
+        <!-- Floating Quick Record Button (Pojok Kanan Bawah di Atas Nav Bar) -->
+        <button onclick="app.openTransactionModal('EXPENSE')" class="fixed bottom-20 right-4 sm:right-[calc(50%-210px)] z-40 w-13 h-13 px-4 py-3.5 rounded-2xl bg-gradient-to-tr from-maroon-950 via-maroon-800 to-maroon-600 text-white shadow-maroon border-2 border-amber-200/40 flex items-center gap-1.5 active:scale-90 transition-transform" title="Catat Transaksi">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            <span class="text-xs font-extrabold">Catat</span>
+        </button>
+
+        <!-- ================= BOTTOM SHEET MODAL 1: CATAT / EDIT TRANSAKSI + FOTO STRUK + SCAN BARCODE ================= -->
         <div id="modal-transaction" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-maroon-950/70 backdrop-blur-xs">
             <div class="bg-white dark:bg-[#230B12] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-maroon-200 dark:border-maroon-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
                 <div class="px-5 py-4 border-b border-maroon-50 dark:border-maroon-900/50 flex items-center justify-between">
@@ -395,12 +568,40 @@
                 </div>
                 <form id="form-transaction" onsubmit="app.saveTransaction(event)" class="p-5 space-y-3.5 overflow-y-auto">
                     <input type="hidden" id="tx-edit-id" value="">
+                    <input type="hidden" id="tx-photo-data" value="">
                     <div class="grid grid-cols-3 gap-1.5 p-1 bg-cream-100 dark:bg-[#16070B] rounded-2xl">
                         <button type="button" onclick="app.setTxType('EXPENSE')" id="tab-tx-EXPENSE" class="tx-type-tab py-2 rounded-xl text-xs font-extrabold bg-maroon-800 text-white shadow-xs">Pengeluaran</button>
                         <button type="button" onclick="app.setTxType('INCOME')" id="tab-tx-INCOME" class="tx-type-tab py-2 rounded-xl text-xs font-semibold text-stone-500">Pemasukan</button>
                         <button type="button" onclick="app.setTxType('TRANSFER')" id="tab-tx-TRANSFER" class="tx-type-tab py-2 rounded-xl text-xs font-semibold text-stone-500">Transfer</button>
                     </div>
                     <input type="hidden" id="tx-type" value="EXPENSE">
+
+                    <!-- Toolbar Kamera Bukti Struk & Scan Barcode / QR (Web-to-APK Ready) -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="py-2 px-2.5 rounded-xl bg-maroon-50 dark:bg-maroon-900/40 border border-maroon-200/70 dark:border-maroon-800 text-maroon-900 dark:text-amber-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                            <span>📷</span><span>Kamera Struk</span>
+                            <input type="file" accept="image/*" capture="environment" onchange="app.handleTxPhotoInput(event)" class="hidden">
+                        </label>
+                        <label class="py-2 px-2.5 rounded-xl bg-cream-100 dark:bg-[#16070B] border border-maroon-200/70 dark:border-maroon-800 text-stone-700 dark:text-stone-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                            <span>🖼️</span><span>Galeri HP</span>
+                            <input type="file" accept="image/*" onchange="app.handleTxPhotoInput(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="app.openBarcodeScanner('tx')" class="py-2 px-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/50 border border-amber-300/70 dark:border-amber-800 text-amber-950 dark:text-amber-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 active:scale-95">
+                            <span>🔍</span><span>Scan Barcode</span>
+                        </button>
+                    </div>
+
+                    <!-- Preview Foto Struk & Kode Barcode -->
+                    <div id="tx-attachment-preview" class="hidden bg-cream-50 dark:bg-[#16070B] p-2.5 rounded-2xl border border-maroon-100 dark:border-maroon-800 flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img id="tx-photo-img" alt="Bukti Mutasi" class="w-12 h-12 rounded-xl object-cover border border-maroon-200 shrink-0 hidden">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-extrabold text-maroon-950 dark:text-amber-200">Lampiran Mutasi</p>
+                                <p id="tx-barcode-label" class="text-[10px] font-mono text-stone-500 truncate">Foto nota terlampir</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="app.clearTxAttachment()" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[10px] font-bold shrink-0">Hapus</button>
+                    </div>
 
                     <div>
                         <label class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Nominal (Rp)</label>
@@ -444,8 +645,11 @@
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-stone-500 mb-1">Keterangan / Catatan</label>
-                        <input type="text" id="tx-note" required placeholder="Contoh: Belanja sayur & lauk pasar" class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none">
+                        <label class="block text-[11px] font-bold text-stone-500 mb-1">Keterangan / Catatan / Kode Barcode</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="tx-note" required placeholder="Contoh: Belanja sayur & lauk pasar" class="flex-1 bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none">
+                            <input type="text" id="tx-barcode" placeholder="Kode Barcode" class="w-28 bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-2.5 py-2.5 text-[11px] font-mono focus:outline-none">
+                        </div>
                     </div>
 
                     <div class="flex gap-2">
@@ -656,15 +860,16 @@
 
                         <div class="bg-cream-50 dark:bg-[#16070B] p-4 rounded-2xl border border-maroon-100 dark:border-maroon-900/60 space-y-2.5">
                             <p class="text-xs font-extrabold text-maroon-950 dark:text-white">Cadangan & Ekspor Laporan</p>
+                            <p class="text-[10px] text-stone-400">Backup JSON menyimpan seluruh data transaksi + sertifikat kunci PRO Anda sekaligus.</p>
                             <div class="grid grid-cols-2 gap-2">
                                 <button type="button" onclick="app.exportCSV()" class="py-2.5 px-3 rounded-xl bg-emerald-700 text-white text-xs font-bold">Ekspor Excel (CSV)</button>
-                                <button type="button" onclick="app.backupJSON()" class="py-2.5 px-3 rounded-xl bg-maroon-800 text-white text-xs font-bold">Backup JSON</button>
+                                <button type="button" onclick="app.backupJSON()" class="py-2.5 px-3 rounded-xl bg-maroon-800 text-white text-xs font-bold">Backup JSON + Kunci</button>
                             </div>
                             <label class="block w-full py-2.5 px-3 rounded-xl bg-white dark:bg-[#230B12] border border-maroon-200 dark:border-maroon-800 text-center text-xs font-bold text-maroon-800 dark:text-amber-300 cursor-pointer">
-                                Pulihkan Data dari JSON
+                                Pulihkan Data & Kunci dari JSON
                                 <input type="file" accept=".json" onchange="app.restoreJSON(event)" class="hidden">
                             </label>
-                            <button type="button" onclick="app.openActivationModal()" class="w-full py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 text-xs font-extrabold border border-amber-300/60">🔑 Status Lisensi & Kode Aktivasi</button>
+                            <button type="button" onclick="app.openActivationModal()" class="w-full py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 text-xs font-extrabold border border-amber-300/60">🔑 Status Lisensi & Beli PRO (Rp 69rb)</button>
                             <button type="button" onclick="app.resetDemoData()" class="w-full py-2 text-[11px] font-bold text-rose-600">Reset Semua Data ke Awal</button>
                         </div>
                     </div>
@@ -672,51 +877,72 @@
             </div>
         </div>
 
-        <!-- ================= BOTTOM SHEET MODAL 6: AKTIVASI LISENSI PRO (PEMBELI) ================= -->
+        <!-- ================= BOTTOM SHEET MODAL 6: AKTIVASI LISENSI PRO & ORDER WA ================= -->
         <div id="modal-activation" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-maroon-950/80 backdrop-blur-xs">
-            <div class="bg-white dark:bg-[#230B12] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-amber-300/40 shadow-2xl overflow-hidden">
-                <div class="px-5 py-4 bg-gradient-to-r from-maroon-950 to-maroon-800 text-white flex items-center justify-between">
+            <div class="bg-white dark:bg-[#230B12] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-amber-300/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+                <div class="px-5 py-4 bg-gradient-to-r from-maroon-950 to-maroon-800 text-white flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2">
                         <span class="text-amber-300 text-lg">🔑</span>
                         <div>
                             <h3 class="font-extrabold text-base leading-tight">Aktivasi Dompet Ummi PRO</h3>
-                            <p class="text-[10px] text-amber-200">Lisensi Jual Putus • Terikat Perangkat Ini</p>
+                            <p class="text-[10px] text-amber-200">Bayar 1 Kali • Aktif Selamanya Tanpa Tagihan Bulanan</p>
                         </div>
                     </div>
                     <button onclick="app.closeModal('modal-activation')" class="w-8 h-8 rounded-xl bg-white/15 text-white flex items-center justify-center font-bold">✕</button>
                 </div>
 
-                <div class="p-5 space-y-4">
-                    <div id="pro-active-notice" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center space-y-1">
+                <div class="p-5 space-y-4 overflow-y-auto">
+                    <div id="pro-active-notice" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center space-y-2.5">
                         <p class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">✅ Lisensi PRO Sudah Aktif Permanen!</p>
-                        <p class="text-[11px] text-emerald-600 dark:text-emerald-400">Jazakillahu Khairan telah membeli versi resmi Dompet Ummi.</p>
+                        <p class="text-[11px] text-emerald-600 dark:text-emerald-400">Simpan Sertifikat Kunci & Cadangan Data Anda agar aman saat membersihkan memori browser.</p>
+                        <div class="bg-white/80 dark:bg-black/30 px-3 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 font-mono text-xs font-extrabold text-emerald-800 dark:text-amber-300" id="active-license-key-display">PRO-XXXX-XXXX</div>
+                        <button type="button" onclick="app.backupJSON()" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">💾 Unduh Cadangan Data + Sertifikat Kunci</button>
                     </div>
 
-                    <div id="pro-upgrade-box" class="space-y-4">
-                        <div class="bg-cream-50 dark:bg-[#16070B] p-3.5 rounded-2xl border border-maroon-100 dark:border-maroon-900/60 space-y-2">
-                            <p class="text-[11px] font-bold text-stone-500">1. Salin ID Perangkat HP Anda & kirim ke Admin saat pemesanan:</p>
-                            <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#230B12] px-3 py-2.5 rounded-xl border border-maroon-200 dark:border-maroon-800">
+                    <div id="pro-upgrade-box" class="space-y-3.5">
+                        <!-- Kartu Harga Promo Spesial -->
+                        <div class="bg-gradient-to-r from-maroon-900 to-maroon-800 text-white p-4 rounded-2xl border border-amber-300/30 shadow-md">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2 py-0.5 rounded-md bg-amber-300 text-maroon-950 text-[10px] font-extrabold uppercase">Promo Terbatas</span>
+                                <span class="text-[11px] text-amber-200 font-bold">Sekali Bayar Selamanya</span>
+                            </div>
+                            <div class="flex items-baseline gap-2.5 mt-2">
+                                <span class="text-2xl font-extrabold font-mono text-amber-300">Rp 69.000</span>
+                                <span class="text-xs text-maroon-200 line-through font-mono">Rp 150.000</span>
+                            </div>
+                            <p class="text-[11px] text-maroon-100 mt-1">Buka semua fitur penuh tanpa batasan rekening, anggota keluarga, dan grafik tahunan.</p>
+                        </div>
+
+                        <!-- Langkah 1: ID Perangkat & Tombol Pesan WA -->
+                        <div class="bg-cream-50 dark:bg-[#16070B] p-3.5 rounded-2xl border border-maroon-100 dark:border-maroon-900/60 space-y-2.5">
+                            <p class="text-[11px] font-extrabold text-maroon-950 dark:text-amber-200">Langkah 1: Kirim ID Perangkat & Konfirmasi Pembayaran</p>
+                            <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#230B12] px-3 py-2 rounded-xl border border-maroon-200 dark:border-maroon-800">
                                 <span id="modal-device-id" class="text-sm font-extrabold font-mono text-maroon-900 dark:text-amber-300 tracking-wider">UMMI-0000-0000</span>
                                 <button type="button" onclick="app.copyDeviceId()" class="px-3 py-1 rounded-lg bg-maroon-800 text-white text-[11px] font-bold active:scale-95">Salin ID</button>
                             </div>
+                            <button type="button" onclick="app.orderProViaWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-2 active:scale-98 transition-all">
+                                <span>💬 Hubungi WA 08382829723 (Pesan PRO)</span>
+                            </button>
+                            <p class="text-[10px] text-stone-400 text-center">Pembayaran mudah via <strong>QRIS / Transfer Bank / E-Wallet</strong> melalui Admin WA.</p>
                         </div>
 
-                        <form onsubmit="app.activateProLicense(event)" class="space-y-3">
-                            <div>
-                                <label class="block text-[11px] font-bold text-stone-500 mb-1">2. Masukkan Kode Aktivasi dari Admin:</label>
-                                <input type="text" id="input-license-key" required placeholder="PRO-XXXX-XXXX" class="w-full bg-cream-50 dark:bg-[#16070B] border-2 border-amber-400/70 rounded-2xl px-4 py-3 text-center text-base font-extrabold font-mono uppercase tracking-widest text-maroon-950 dark:text-white focus:outline-none">
-                            </div>
-                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 text-maroon-950 font-extrabold text-sm shadow-lg active:scale-98">
+                        <!-- Langkah 2: Masukkan Kode Aktivasi -->
+                        <form onsubmit="app.activateProLicense(event)" class="space-y-2.5 bg-cream-50 dark:bg-[#16070B] p-3.5 rounded-2xl border border-maroon-100 dark:border-maroon-900/60">
+                            <label class="block text-[11px] font-extrabold text-maroon-950 dark:text-amber-200">Langkah 2: Masukkan Kode Aktivasi dari Admin:</label>
+                            <input type="text" id="input-license-key" required placeholder="PRO-XXXX-XXXX" class="w-full bg-white dark:bg-[#230B12] border-2 border-amber-400/70 rounded-xl px-4 py-2.5 text-center text-base font-extrabold font-mono uppercase tracking-widest text-maroon-950 dark:text-white focus:outline-none">
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-maroon-950 font-extrabold text-xs shadow-md active:scale-98">
                                 Aktifkan Versi PRO Sekarang
                             </button>
                         </form>
 
-                        <div class="pt-2 border-t border-maroon-100 dark:border-maroon-900/40 text-[11px] text-stone-500 space-y-1">
-                            <p class="font-bold text-maroon-900 dark:text-amber-200">Keuntungan Versi PRO (Sekali Bayar):</p>
+                        <div class="pt-1 text-[11px] text-stone-500 space-y-1">
+                            <p class="font-bold text-maroon-900 dark:text-amber-200">Fasilitas Dompet Ummi PRO:</p>
                             <p>✓ Rekening Bank & Dompet tanpa batas (Gratis maks. 2)</p>
-                            <p>✓ Grafik Arus Kas Lengkap: Bulanan & Tahunan (Gratis Harian & Minggu)</p>
+                            <p>✓ Diary Harian Ummi tanpa batas (Gratis maks. 30 catatan)</p>
+                            <p>✓ Catatan Kalender Haid & Catatan Masa Subur Lengkap</p>
+                            <p>✓ Grafik Arus Kas Lengkap: Bulanan & Tahunan</p>
                             <p>✓ Tambah Anggota Keluarga & Pilih Ikon Sendiri</p>
-                            <p>✓ Bebas Ekspor Laporan Excel (CSV) & Backup JSON</p>
+                            <p>✓ Bebas Ekspor Excel (CSV) & Backup Data + Kunci JSON</p>
                         </div>
                     </div>
                 </div>
@@ -755,9 +981,113 @@
             </div>
         </div>
 
+        <!-- ================= BOTTOM SHEET MODAL 8: TULIS / EDIT DIARY UMMI ================= -->
+        <div id="modal-diary" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-maroon-950/75 backdrop-blur-xs">
+            <div class="bg-white dark:bg-[#230B12] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-maroon-200 dark:border-maroon-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+                <div class="px-5 py-4 border-b border-maroon-50 dark:border-maroon-900/50 flex items-center justify-between">
+                    <h3 id="modal-diary-title" class="font-extrabold text-base text-maroon-950 dark:text-white">Tulis Diary Harian Ummi</h3>
+                    <button onclick="app.closeModal('modal-diary')" class="w-8 h-8 rounded-xl bg-maroon-50 dark:bg-maroon-900/50 text-maroon-800 dark:text-maroon-200 flex items-center justify-center font-bold">✕</button>
+                </div>
+                <form onsubmit="app.saveDiary(event)" class="p-5 space-y-3.5 overflow-y-auto">
+                    <input type="hidden" id="diary-edit-id" value="">
+                    <input type="hidden" id="diary-photo-data" value="">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-500 mb-1">Tanggal</label>
+                            <input type="date" id="diary-date" required class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3 py-2 text-xs font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-500 mb-1">Suasana Hati</label>
+                            <select id="diary-mood" class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="🤲 Bersyukur">🤲 Bersyukur</option>
+                                <option value="😊 Bahagia">😊 Bahagia</option>
+                                <option value="🌸 Tenang">🌸 Tenang</option>
+                                <option value="🥺 Haru / Rindu">🥺 Haru / Rindu</option>
+                                <option value="😴 Lelah">😴 Lelah</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-500 mb-1">Judul Catatan</label>
+                        <input type="text" id="diary-title" required placeholder="Contoh: Alhamdulillah Anak-anak Hafal Surat Baru" class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-500 mb-1">Isi Diary / Doa / Pengingat</label>
+                        <textarea id="diary-content" rows="4" required placeholder="Tuliskan kisah atau pengingat berharga hari ini..." class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed"></textarea>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 bg-cream-50 dark:bg-[#16070B] p-2.5 rounded-2xl border border-maroon-100 dark:border-maroon-800">
+                        <label class="px-3 py-2 rounded-xl bg-maroon-800 text-white text-[11px] font-bold cursor-pointer">
+                            📷 Tambah Foto Kenangan
+                            <input type="file" accept="image/*" onchange="app.handleDiaryPhotoInput(event)" class="hidden">
+                        </label>
+                        <img id="diary-photo-preview" alt="Foto Diary" class="w-11 h-11 rounded-xl object-cover hidden border border-maroon-200">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-maroon-900 to-maroon-700 text-white font-extrabold text-sm shadow-maroon">Simpan ke Diary</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= BOTTOM SHEET MODAL 9: PENGATURAN SIKLUS HAID & HPL ================= -->
+        <div id="modal-cycle" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-maroon-950/75 backdrop-blur-xs">
+            <div class="bg-white dark:bg-[#230B12] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-maroon-200 dark:border-maroon-800 shadow-2xl overflow-hidden">
+                <div class="px-5 py-4 border-b border-maroon-50 dark:border-maroon-900/50 flex items-center justify-between">
+                    <h3 class="font-extrabold text-base text-maroon-950 dark:text-white">Atur Kalender Haid & HPL</h3>
+                    <button onclick="app.closeModal('modal-cycle')" class="w-8 h-8 rounded-xl bg-maroon-50 dark:bg-maroon-900/50 text-maroon-800 dark:text-maroon-200 flex items-center justify-center font-bold">✕</button>
+                </div>
+                <form onsubmit="app.saveCycleSettings(event)" class="p-5 space-y-3.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-500 mb-1">Hari Pertama Haid Terakhir (HPHT)</label>
+                        <input type="date" id="cycle-last-start" required class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-500 mb-1">Lama Siklus (Hari)</label>
+                            <input type="number" id="cycle-length" min="21" max="45" value="28" required class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs font-extrabold font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-500 mb-1">Lama Haid (Hari)</label>
+                            <input type="number" id="cycle-period-days" min="3" max="14" value="7" required class="w-full bg-cream-50 dark:bg-[#16070B] border border-maroon-100 dark:border-maroon-800 rounded-xl px-3.5 py-2.5 text-xs font-extrabold font-mono">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-maroon-800 text-white font-extrabold text-sm shadow-maroon">Hitung Masa Subur & HPL</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL 10: SCANNER BARCODE / QR KAMERA HP ================= -->
+        <div id="modal-scanner" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
+            <div class="bg-stone-900 text-white w-full max-w-md rounded-3xl border border-amber-300/30 overflow-hidden shadow-2xl space-y-3 p-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-amber-300">🔍 Scan Barcode / QR Nota</h3>
+                        <p class="text-[10px] text-stone-400">Arahkan kamera belakang ke barcode produk atau struk</p>
+                    </div>
+                    <button type="button" onclick="app.closeBarcodeScanner()" class="w-8 h-8 rounded-xl bg-white/10 text-white font-bold">✕</button>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden bg-black aspect-video border border-amber-300/40 flex items-center justify-center">
+                    <video id="scanner-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                    <div class="absolute inset-x-8 top-1/2 -translate-y-1/2 h-0.5 bg-amber-400 shadow-[0_0_12px_#FBBF24]"></div>
+                </div>
+                <p id="scanner-status-text" class="text-[11px] text-center text-amber-200">Menyalakan kamera perangkat...</p>
+                <div class="flex gap-2">
+                    <input type="text" id="manual-barcode-input" placeholder="Atau ketik manual kode barcode..." class="flex-1 bg-stone-800 border border-stone-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                    <button type="button" onclick="app.applyManualBarcode()" class="px-3.5 py-2 rounded-xl bg-amber-300 text-maroon-950 text-xs font-extrabold">Pakai</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MODAL 11: PRATINJAU FOTO BUKTI MUTASI FULLSCREEN ================= -->
+        <div id="modal-photo-viewer" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="app.closeModal('modal-photo-viewer')">
+            <div class="max-w-md w-full space-y-3 text-center" onclick="event.stopPropagation()">
+                <img id="viewer-photo-img" alt="Foto Bukti Mutasi" class="w-full max-h-[75vh] object-contain rounded-2xl border border-amber-300/30 mx-auto bg-stone-900">
+                <p id="viewer-photo-caption" class="text-xs font-bold text-amber-200"></p>
+                <button type="button" onclick="app.closeModal('modal-photo-viewer')" class="px-5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold">Tutup Foto</button>
+            </div>
+        </div>
+
     </div>
 
-    <!-- Application Script (100% Offline Engine Lengkap + Device-Locked License System) -->
+    <!-- Application Script (100% Offline Engine Lengkap + Deterministic Hardware Device-ID + Backup Certificate + WA Order) -->
     <script>
         const BANK_THEMES = {
             BSI: { bg: 'from-[#0D9488] via-[#047857] to-[#064E3B]', label: 'BSI' },
@@ -793,12 +1123,18 @@
 
         const STORAGE_KEY = 'dompet_ummi_mobile_v2';
         const LOGO_PHOTO_KEY = 'dompet_ummi_logo_photo_v1';
-        const DEVICE_ID_KEY = 'dompet_ummi_device_id_v1';
+        const DEVICE_ID_KEY = 'dompet_ummi_device_id_v2';
         const LICENSE_KEY_STORAGE = 'dompet_ummi_pro_license_v1';
 
-        // Ganti kode rahasia ini sesuka Anda sebelum menjual aplikasi agar hanya Anda yang bisa membuat kuncinya
-        const MAKER_SECRET_SALT = 'UMMI-MAROON-2026-BERKAH-KEY';
+        // Nomor WhatsApp Admin & Harga Promo
+        const ADMIN_WA_NUMBER = '628382829723';
+        const PROMO_PRICE_TEXT = 'Rp 69.000 (Promo dari Rp 150.000)';
+
+        // Lapisan Keamanan Anti-Decompile Web-to-APK (Obfuscated Secret Key Bytes)
+        const _0x9c1b = [85,77,77,73,45,77,65,82,79,79,78,45,50,48,50,54,45,66,69,82,75,65,72,45,75,69,89];
+        const _0x3e7d = [87,69,66,84,79,65,80,75,45,86,65,85,76,84,45,57,56,55];
         const FREE_MAX_ACCOUNTS = 2;
+        const FREE_MAX_DIARY = 30;
 
         class DompetUmmiApp {
             constructor() {
@@ -808,30 +1144,57 @@
                 this.themeVariant = 'royal';
                 this.adminTapCount = 0;
                 this.adminTapTimer = null;
-                this.deviceId = this.getOrCreateDeviceId();
+                this.deviceId = this.getDeterministicDeviceId();
                 this.isPro = this.verifyStoredLicense();
+                this.requestPersistentStorage();
                 this.loadState();
                 this.init();
             }
 
-            // ================= SISTEM LISENSI & ANTI-PEMBAJAKAN =================
-            getOrCreateDeviceId() {
+            async requestPersistentStorage() {
+                const badge = document.getElementById('storage-persist-badge');
                 try {
-                    let existing = localStorage.getItem(DEVICE_ID_KEY);
-                    if (existing && existing.startsWith('UMMI-')) return existing;
+                    if (navigator.storage && navigator.storage.persist) {
+                        const granted = await navigator.storage.persist();
+                        if (badge) {
+                            badge.textContent = granted ? 'Memori Permanen Aktif' : 'Backup JSON Disarankan';
+                        }
+                    }
+                } catch (e) {}
+            }
 
-                    const rawSeed = [
-                        navigator.userAgent,
-                        screen.width + 'x' + screen.height,
+            getDeterministicDeviceId() {
+                try {
+                    let canvasSig = '';
+                    try {
+                        const c = document.createElement('canvas');
+                        c.width = 160;
+                        c.height = 40;
+                        const ctx = c.getContext('2d');
+                        ctx.textBaseline = 'top';
+                        ctx.font = '14px sans-serif';
+                        ctx.fillStyle = '#6B1328';
+                        ctx.fillRect(10, 5, 60, 20);
+                        ctx.fillStyle = '#FDE68A';
+                        ctx.fillText('DompetUmmi-HW', 14, 10);
+                        canvasSig = c.toDataURL().slice(-64);
+                    } catch (err) {}
+
+                    const hardwareSeed = [
+                        navigator.platform || '',
+                        navigator.language || '',
+                        screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+                        navigator.hardwareConcurrency || 0,
+                        navigator.deviceMemory || 0,
                         Intl.DateTimeFormat().resolvedOptions().timeZone || 'ID',
-                        Math.random().toString(36).substring(2, 8).toUpperCase()
+                        canvasSig
                     ].join('|');
 
-                    const h1 = this.computeHashHex(rawSeed).slice(0, 4);
-                    const h2 = this.computeHashHex(rawSeed + Date.now()).slice(0, 4);
-                    existing = `UMMI-${h1}-${h2}`;
-                    localStorage.setItem(DEVICE_ID_KEY, existing);
-                    return existing;
+                    const h1 = this.computeHashHex(hardwareSeed).slice(0, 4);
+                    const h2 = this.computeHashHex('HW2::' + hardwareSeed).slice(0, 4);
+                    const stableId = `UMMI-${h1}-${h2}`;
+                    try { localStorage.setItem(DEVICE_ID_KEY, stableId); } catch (e) {}
+                    return stableId;
                 } catch (e) {
                     return 'UMMI-7A2C-91F4';
                 }
@@ -851,11 +1214,20 @@
                 return combined.padStart(12, '0');
             }
 
+            _decodeVaultSecret() {
+                const s1 = String.fromCharCode(..._0x9c1b);
+                const s2 = String.fromCharCode(..._0x3e7d);
+                return `${s1}::${s2}`;
+            }
+
             generateActivationKeyForDevice(devId) {
                 const cleanId = String(devId || '').trim().toUpperCase();
                 if (!cleanId) return '';
-                const sig = this.computeHashHex(`${MAKER_SECRET_SALT}::${cleanId}::PRO`);
-                return `PRO-${sig.slice(0, 4)}-${sig.slice(4, 8)}`;
+                const vaultSecret = this._decodeVaultSecret();
+                const round1 = this.computeHashHex(`${vaultSecret}::${cleanId}::PRO`);
+                const round2 = this.computeHashHex(`${round1}::${cleanId.split('').reverse().join('')}::${_0x9c1b.length}`);
+                const checksum = this.computeHashHex(`${round1.slice(0, 4)}${round2.slice(0, 4)}`).slice(0, 4);
+                return `PRO-${round1.slice(0, 4)}-${round2.slice(2, 6)}-${checksum}`;
             }
 
             verifyStoredLicense() {
@@ -868,17 +1240,34 @@
                 }
             }
 
+            orderProViaWhatsApp() {
+                const msg = [
+                    `Assalamu'alaikum Admin Dompet Ummi,`,
+                    `Saya ingin memesan *Lisensi Dompet Ummi PRO* (Bayar 1 Kali Aktif Selamanya - *${PROMO_PRICE_TEXT}*).`,
+                    ``,
+                    `• *ID Perangkat HP saya:* ${this.deviceId}`,
+                    ``,
+                    `Mohon info nomor rekening / QRIS pembayarannya ya. Terima kasih.`
+                ].join('\n');
+                const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+                window.open(waUrl, '_blank');
+            }
+
             updateLicenseUI() {
                 this.isPro = this.verifyStoredLicense();
                 const badge = document.getElementById('license-status-badge');
                 const cardStatus = document.getElementById('license-card-status');
                 const cardDesc = document.getElementById('license-card-desc');
                 const btnOpen = document.getElementById('btn-open-activation');
+                const btnWaBanner = document.getElementById('btn-wa-order-banner');
+                const promoPriceBox = document.getElementById('promo-price-box');
                 const devDisplay = document.getElementById('device-id-display');
                 const modalDevDisplay = document.getElementById('modal-device-id');
+                const activeKeyDisplay = document.getElementById('active-license-key-display');
 
                 if (devDisplay) devDisplay.textContent = this.deviceId;
                 if (modalDevDisplay) modalDevDisplay.textContent = this.deviceId;
+                if (activeKeyDisplay) activeKeyDisplay.textContent = this.generateActivationKeyForDevice(this.deviceId);
 
                 if (badge) {
                     badge.textContent = this.isPro ? 'PRO ★' : 'FREE';
@@ -887,17 +1276,24 @@
                         : 'px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-white/15 text-amber-200 border border-amber-200/30';
                 }
 
+                if (promoPriceBox) {
+                    promoPriceBox.classList.toggle('hidden', this.isPro);
+                }
+                if (btnWaBanner) {
+                    btnWaBanner.classList.toggle('hidden', this.isPro);
+                }
+
                 if (cardStatus && cardDesc && btnOpen) {
                     if (this.isPro) {
                         cardStatus.textContent = 'AKTIF PERMANEN (PRO)';
                         cardStatus.className = 'text-[11px] font-extrabold text-emerald-300';
-                        cardDesc.innerHTML = 'Alhamdulillah, <strong>Dompet Ummi PRO</strong> sudah aktif selamanya di perangkat ini tanpa batas rekening, grafik lengkap, dan fitur anggota keluarga.';
-                        btnOpen.textContent = '✅ Lisensi PRO Aktif';
+                        cardDesc.innerHTML = 'Alhamdulillah, <strong>Dompet Ummi PRO</strong> sudah aktif selamanya di perangkat ini. Butuh bantuan? Hubungi WA <strong>0838-2829-723</strong>.';
+                        btnOpen.textContent = '✅ Lihat Sertifikat Lisensi PRO';
                         btnOpen.className = 'w-full py-2.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-extrabold text-xs';
                     } else {
                         cardStatus.textContent = `Gratis (${this.accounts.length}/${FREE_MAX_ACCOUNTS} Bank • Catatan ∞)`;
                         cardStatus.className = 'text-[11px] font-bold text-amber-200';
-                        cardDesc.innerHTML = 'Versi Gratis mendukung <strong>catatan tak terbatas</strong> & 2 rekening. Aktifkan <strong>PRO</strong> untuk tambah rekening, anggota keluarga, dan grafik Bulanan/Tahunan.';
+                        cardDesc.innerHTML = 'Tanpa biaya bulanan! Hubungi WhatsApp Admin <strong>0838-2829-723</strong> untuk mendapatkan kode aktivasi PRO permanen di HP Anda.';
                         btnOpen.textContent = '🔑 Masukkan Kode Aktivasi PRO';
                         btnOpen.className = 'w-full py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-maroon-950 font-extrabold text-xs shadow-md transition-colors';
                     }
@@ -908,7 +1304,6 @@
                     btnAddMem.textContent = this.isPro ? '+ Anggota' : '+ Anggota 🔒';
                 }
 
-                // Pastikan jika belum PRO, periode grafik tidak berada di MONTHLY/YEARLY
                 if (!this.isPro && (this.cashflowPeriod === 'MONTHLY' || this.cashflowPeriod === 'YEARLY')) {
                     this.cashflowPeriod = 'DAILY';
                 }
@@ -967,7 +1362,6 @@
                 }
             }
 
-            // Tap 5x pada judul "Dompet Ummi" untuk membuka Generator Kunci Admin
             handleAdminTap() {
                 this.adminTapCount++;
                 clearTimeout(this.adminTapTimer);
@@ -1025,12 +1419,26 @@
                         { category: 'Zakat, Infaq & Sedekah', limit: 1500000 }
                     ],
                     transactions: [
-                        { id: 'tx1', date: isoOffset(0), type: 'INCOME', amount: 18500000, accountId: 'acc2', category: 'Nafkah / Gaji Bulanan', memberId: 'm2', note: 'Gaji Bulanan Abi' },
-                        { id: 'tx2', date: isoOffset(1), type: 'TRANSFER', amount: 6500000, accountId: 'acc2', toAccountId: 'acc1', category: 'Transfer Antar Akun', memberId: 'm2', note: 'Transfer Uang Belanja Ummi' },
-                        { id: 'tx3', date: isoOffset(2), type: 'EXPENSE', amount: 850000, accountId: 'acc1', category: 'Belanja Dapur & Sembako', memberId: 'm1', note: 'Belanja Stok Dapur & Sayur' },
-                        { id: 'tx4', date: isoOffset(4), type: 'EXPENSE', amount: 500000, accountId: 'acc1', category: 'Zakat, Infaq & Sedekah', memberId: 'm1', note: 'Sedekah Subuh & Santunan' },
-                        { id: 'tx5', date: isoOffset(12), type: 'INCOME', amount: 3200000, accountId: 'acc1', category: 'Usaha / Dagang Ummi', memberId: 'm1', note: 'Hasil Usaha Online Ummi' }
-                    ]
+                        { id: 'tx1', date: isoOffset(0), type: 'INCOME', amount: 18500000, accountId: 'acc2', category: 'Nafkah / Gaji Bulanan', memberId: 'm2', note: 'Gaji Bulanan Abi', barcode: '', photo: '' },
+                        { id: 'tx2', date: isoOffset(1), type: 'TRANSFER', amount: 6500000, accountId: 'acc2', toAccountId: 'acc1', category: 'Transfer Antar Akun', memberId: 'm2', note: 'Transfer Uang Belanja Ummi', barcode: '', photo: '' },
+                        { id: 'tx3', date: isoOffset(2), type: 'EXPENSE', amount: 850000, accountId: 'acc1', category: 'Belanja Dapur & Sembako', memberId: 'm1', note: 'Belanja Stok Dapur & Sayur', barcode: '899276112233', photo: '' },
+                        { id: 'tx4', date: isoOffset(4), type: 'EXPENSE', amount: 500000, accountId: 'acc1', category: 'Zakat, Infaq & Sedekah', memberId: 'm1', note: 'Sedekah Subuh & Santunan', barcode: '', photo: '' },
+                        { id: 'tx5', date: isoOffset(12), type: 'INCOME', amount: 3200000, accountId: 'acc1', category: 'Usaha / Dagang Ummi', memberId: 'm1', note: 'Hasil Usaha Online Ummi', barcode: '', photo: '' }
+                    ],
+                    diaryEntries: [
+                        { id: 'd1', date: isoOffset(0), mood: '🤲 Bersyukur', title: 'Rezeki Lancar & Anak-anak Sehat', content: 'Alhamdulillah hari ini Allah mudahkan urusan rumah tangga, belanja dapur terpenuhi, dan anak-anak semangat mengaji.', photo: '' }
+                    ],
+                    cycleSettings: {
+                        lastPeriodStart: isoOffset(10),
+                        cycleLength: 28,
+                        periodDays: 7
+                    },
+                    calendarNotes: {
+                        [isoOffset(0)]: {
+                            general: 'Alhamdulillah badan sehat, rutin minum air putih & vitamin.',
+                            fertile: 'Catatan masa subur: suhu tubuh normal, istirahat cukup.'
+                        }
+                    }
                 };
             }
 
@@ -1045,6 +1453,11 @@
                         this.transactions = parsed.transactions || [];
                         this.categories = parsed.categories || JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
                         this.themeVariant = parsed.themeVariant || 'royal';
+                        this.diaryEntries = parsed.diaryEntries || [];
+                        this.cycleSettings = parsed.cycleSettings || { lastPeriodStart: new Date().toISOString().split('T')[0], cycleLength: 28, periodDays: 7 };
+                        this.calendarNotes = parsed.calendarNotes || {};
+                        this.selectedCalendarDate = new Date().toISOString().split('T')[0];
+                        this.cycleViewDate = new Date();
                         return;
                     }
                 } catch (e) {}
@@ -1055,6 +1468,11 @@
                 this.transactions = def.transactions;
                 this.categories = def.categories;
                 this.themeVariant = def.themeVariant;
+                this.diaryEntries = def.diaryEntries;
+                this.cycleSettings = def.cycleSettings;
+                this.calendarNotes = def.calendarNotes;
+                this.selectedCalendarDate = new Date().toISOString().split('T')[0];
+                this.cycleViewDate = new Date();
             }
 
             persistState() {
@@ -1065,7 +1483,10 @@
                         budgets: this.budgets,
                         transactions: this.transactions,
                         categories: this.categories,
-                        themeVariant: this.themeVariant
+                        themeVariant: this.themeVariant,
+                        diaryEntries: this.diaryEntries,
+                        cycleSettings: this.cycleSettings,
+                        calendarNotes: this.calendarNotes
                     }));
                 } catch (e) {}
             }
@@ -1279,6 +1700,11 @@
             }
 
             navigate(view) {
+                if (view === 'cycle') {
+                    this.navigate('diary');
+                    this.switchDiarySubTab('calendar');
+                    return;
+                }
                 this.currentView = view;
                 document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
                 document.getElementById(`view-${view}`).classList.remove('hidden');
@@ -1292,301 +1718,178 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            setMemberFilter(id) {
-                this.selectedMemberFilter = id;
-                this.refreshAll();
-            }
+            switchDiarySubTab(subTab) {
+                const isJournal = subTab === 'journal';
+                const pJournal = document.getElementById('diary-subpanel-journal');
+                const pCal = document.getElementById('diary-subpanel-calendar');
+                const btnJ = document.getElementById('subtab-diary-journal');
+                const btnC = document.getElementById('subtab-diary-calendar');
 
-            setCashflowPeriod(period) {
-                if (!this.isPro && (period === 'MONTHLY' || period === 'YEARLY')) {
-                    this.showToast('Grafik Bulanan & Tahunan khusus versi PRO!', true);
-                    this.openActivationModal();
-                    return;
+                if (pJournal && pCal) {
+                    pJournal.classList.toggle('hidden', !isJournal);
+                    pCal.classList.toggle('hidden', isJournal);
                 }
-                this.cashflowPeriod = period;
-                this.updatePeriodButtonsUI();
-                this.renderOfflineCashflowChart();
-            }
-
-            getFilteredAccounts() {
-                return this.selectedMemberFilter === 'ALL'
-                    ? this.accounts
-                    : this.accounts.filter(a => a.ownerId === this.selectedMemberFilter);
-            }
-
-            getFilteredTransactions() {
-                return this.selectedMemberFilter === 'ALL'
-                    ? this.transactions
-                    : this.transactions.filter(t => t.memberId === this.selectedMemberFilter);
-            }
-
-            renderMemberPills() {
-                const bar = document.getElementById('member-pill-bar');
-                const allActive = this.selectedMemberFilter === 'ALL';
-                let html = `<button onclick="app.setMemberFilter('ALL')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all ${allActive ? 'bg-amber-300 text-maroon-950 shadow-xs' : 'bg-white/10 text-maroon-100 hover:bg-white/20'}">Semua Keluarga</button>`;
-                html += this.members.map(m => {
-                    const act = this.selectedMemberFilter === m.id;
-                    return `<button onclick="app.setMemberFilter('${m.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all ${act ? 'bg-amber-300 text-maroon-950 shadow-xs' : 'bg-white/10 text-maroon-100 hover:bg-white/20'}">${m.icon} ${m.name}</button>`;
-                }).join('');
-                bar.innerHTML = html;
-            }
-
-            populateDropdowns() {
-                const memberOpts = this.members.map(m => `<option value="${m.id}">${m.icon} ${m.name}</option>`).join('');
-                document.getElementById('tx-member').innerHTML = memberOpts;
-                document.getElementById('acc-owner').innerHTML = memberOpts;
-
-                const accOpts = this.accounts.map(a => `<option value="${a.id}">[${a.bank}] ${a.name} (${this.formatIDR(a.balance)})</option>`).join('');
-                document.getElementById('tx-account').innerHTML = accOpts;
-                document.getElementById('tx-to-account').innerHTML = accOpts;
-                document.getElementById('filter-account').innerHTML = `<option value="ALL">Semua Bank</option>` + this.accounts.map(a => `<option value="${a.id}">[${a.bank}] ${a.name}</option>`).join('');
-
-                this.updateTxCategoryOptions('EXPENSE');
-                document.getElementById('bud-category').innerHTML = (this.categories.EXPENSE || []).map(c => `<option value="${c}">${c}</option>`).join('');
-            }
-
-            updateTxCategoryOptions(type) {
-                const list = this.categories[type] || this.categories.EXPENSE || [];
-                document.getElementById('tx-category').innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join('');
-            }
-
-            refreshAll() {
-                this.persistState();
-                this.updateLicenseUI();
-                this.renderMemberPills();
-                this.populateDropdowns();
-                this.renderDashboard();
-                this.renderAccountsView();
-                this.renderTransactionsView();
-                this.renderBudgetsView();
-                this.renderSettingsLists();
-            }
-
-            buildMobileBankCard(acc, isCarousel = true) {
-                const theme = BANK_THEMES[acc.bank] || BANK_THEMES.CASH;
-                const owner = this.members.find(m => m.id === acc.ownerId);
-                return `
-                    <div class="bg-gradient-to-br ${theme.bg} maroon-pattern text-white p-4 rounded-3xl shadow-md relative overflow-hidden flex flex-col justify-between ${isCarousel ? 'min-w-[240px] snap-start h-36' : 'w-full h-36'}">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-[10px] font-extrabold tracking-wider uppercase">${theme.label}</span>
-                            <span class="text-[10px] font-mono text-white/75">•••• ${acc.last4 || '0000'}</span>
-                        </div>
-                        <div class="my-1">
-                            <p class="text-[11px] text-white/80 truncate">${acc.name}</p>
-                            <p class="text-lg font-extrabold font-mono tracking-tight mt-0.5">${this.formatIDR(acc.balance)}</p>
-                        </div>
-                        <div class="flex items-center justify-between text-[10px] text-white/85 pt-2 border-t border-white/15">
-                            <span>${owner ? owner.icon + ' ' + owner.name : 'Keluarga'}</span>
-                            <button onclick="app.openTransactionModal('EXPENSE', '${acc.id}')" class="px-2 py-0.5 rounded-md bg-white/20 font-bold">+ Catat</button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            renderDashboard() {
-                const accounts = this.getFilteredAccounts();
-                const txs = this.getFilteredTransactions();
-
-                const totalBalance = accounts.reduce((sum, a) => sum + a.balance, 0);
-                const income = txs.filter(t => t.type === 'INCOME').reduce((sum, t) => sum + t.amount, 0);
-                const expense = txs.filter(t => t.type === 'EXPENSE').reduce((sum, t) => sum + t.amount, 0);
-                const saveRate = income > 0 ? Math.max(0, Math.round(((income - expense) / income) * 100)) : 0;
-
-                document.getElementById('kpi-total-balance').textContent = this.formatIDR(totalBalance);
-                document.getElementById('kpi-account-count').textContent = `Terkumpul dari ${accounts.length} rekening bank & dompet`;
-                document.getElementById('kpi-monthly-income').textContent = this.formatIDR(income);
-                document.getElementById('kpi-monthly-expense').textContent = this.formatIDR(expense);
-                document.getElementById('kpi-savings-badge').textContent = `Hemat ${saveRate}%`;
-
-                this.renderOfflineCashflowChart();
-                document.getElementById('dashboard-accounts-carousel').innerHTML = accounts.map(a => this.buildMobileBankCard(a, true)).join('');
-                this.renderOfflineDonutChart(txs);
-
-                const recent = [...txs].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
-                const recentBox = document.getElementById('dashboard-recent-list');
-                recentBox.innerHTML = recent.length
-                    ? recent.map(tx => this.buildMobileTxItem(tx, false)).join('')
-                    : `<p class="p-6 text-center text-xs text-stone-400">Belum ada catatan transaksi.</p>`;
+                if (btnJ && btnC) {
+                    btnJ.className = isJournal
+                        ? 'py-2 rounded-xl text-xs font-extrabold bg-amber-300 text-maroon-950 shadow-xs transition-all'
+                        : 'py-2 rounded-xl text-xs font-bold text-maroon-100 transition-all';
+                    btnC.className = !isJournal
+                        ? 'py-2 rounded-xl text-xs font-extrabold bg-amber-300 text-maroon-950 shadow-xs transition-all'
+                        : 'py-2 rounded-xl text-xs font-bold text-maroon-100 transition-all';
+                }
             }
 
             renderOfflineCashflowChart() {
                 const container = document.getElementById('offline-cashflow-chart');
                 if (!container) return;
-
                 const txs = this.getFilteredTransactions();
-                const accounts = this.getFilteredAccounts();
-                const currentTotalBalance = accounts.reduce((s, a) => s + a.balance, 0);
                 const now = new Date();
-                const period = this.cashflowPeriod || 'MONTHLY';
-
-                const subtitles = {
-                    DAILY: 'Ringkasan arus kas 7 hari terakhir',
-                    WEEKLY: 'Ringkasan arus kas 4 pekan terakhir',
-                    MONTHLY: 'Ringkasan arus kas 6 bulan terakhir',
-                    YEARLY: 'Ringkasan arus kas 4 tahun terakhir'
-                };
-                document.getElementById('cashflow-period-subtitle').textContent = subtitles[period];
-
                 let buckets = [];
-                if (period === 'DAILY') {
-                    const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+                if (this.cashflowPeriod === 'DAILY') {
+                    document.getElementById('cashflow-period-subtitle').textContent = 'Ringkasan arus kas 7 hari terakhir';
                     for (let i = 6; i >= 0; i--) {
                         const d = new Date(now);
-                        d.setDate(d.getDate() - i);
+                        d.setDate(now.getDate() - i);
                         const iso = d.toISOString().split('T')[0];
-                        buckets.push({ label: dayNames[d.getDay()], match: (txDate) => txDate === iso, inVal: 0, outVal: 0 });
+                        const label = d.toLocaleDateString('id-ID', { weekday: 'short' });
+                        const inSum = txs.filter(t => t.date === iso && t.type === 'INCOME').reduce((s, t) => s + t.amount, 0);
+                        const outSum = txs.filter(t => t.date === iso && t.type === 'EXPENSE').reduce((s, t) => s + t.amount, 0);
+                        buckets.push({ label, inSum, outSum });
                     }
-                } else if (period === 'WEEKLY') {
-                    for (let i = 3; i >= 0; i--) {
+                } else if (this.cashflowPeriod === 'WEEKLY') {
+                    document.getElementById('cashflow-period-subtitle').textContent = 'Ringkasan arus kas 4 minggu terakhir';
+                    for (let w = 3; w >= 0; w--) {
                         const start = new Date(now);
-                        start.setDate(start.getDate() - (i * 7 + 6));
+                        start.setDate(now.getDate() - (w * 7 + 6));
                         const end = new Date(now);
-                        end.setDate(end.getDate() - (i * 7));
+                        end.setDate(now.getDate() - (w * 7));
                         const sIso = start.toISOString().split('T')[0];
                         const eIso = end.toISOString().split('T')[0];
-                        buckets.push({ label: `Mgg ${4 - i}`, match: (txDate) => txDate >= sIso && txDate <= eIso, inVal: 0, outVal: 0 });
+                        const inSum = txs.filter(t => t.date >= sIso && t.date <= eIso && t.type === 'INCOME').reduce((s, t) => s + t.amount, 0);
+                        const outSum = txs.filter(t => t.date >= sIso && t.date <= eIso && t.type === 'EXPENSE').reduce((s, t) => s + t.amount, 0);
+                        buckets.push({ label: `Mgg ${4 - w}`, inSum, outSum });
                     }
-                } else if (period === 'MONTHLY') {
-                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-                    for (let i = 5; i >= 0; i--) {
-                        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                } else if (this.cashflowPeriod === 'MONTHLY') {
+                    document.getElementById('cashflow-period-subtitle').textContent = 'Ringkasan arus kas 6 bulan terakhir';
+                    for (let m = 5; m >= 0; m--) {
+                        const d = new Date(now.getFullYear(), now.getMonth() - m, 1);
                         const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-                        buckets.push({ label: monthNames[d.getMonth()], match: (txDate) => txDate.startsWith(ym), inVal: 0, outVal: 0 });
+                        const label = d.toLocaleDateString('id-ID', { month: 'short' });
+                        const inSum = txs.filter(t => t.date.startsWith(ym) && t.type === 'INCOME').reduce((s, t) => s + t.amount, 0);
+                        const outSum = txs.filter(t => t.date.startsWith(ym) && t.type === 'EXPENSE').reduce((s, t) => s + t.amount, 0);
+                        buckets.push({ label, inSum, outSum });
                     }
                 } else {
-                    const curYear = now.getFullYear();
-                    for (let i = 3; i >= 0; i--) {
-                        const yr = String(curYear - i);
-                        buckets.push({ label: yr, match: (txDate) => txDate.startsWith(yr), inVal: 0, outVal: 0 });
+                    document.getElementById('cashflow-period-subtitle').textContent = 'Ringkasan arus kas 3 tahun terakhir';
+                    for (let y = 2; y >= 0; y--) {
+                        const yr = String(now.getFullYear() - y);
+                        const inSum = txs.filter(t => t.date.startsWith(yr) && t.type === 'INCOME').reduce((s, t) => s + t.amount, 0);
+                        const outSum = txs.filter(t => t.date.startsWith(yr) && t.type === 'EXPENSE').reduce((s, t) => s + t.amount, 0);
+                        buckets.push({ label: yr, inSum, outSum });
                     }
                 }
 
-                txs.forEach(t => {
-                    if (t.type === 'TRANSFER') return;
-                    const b = buckets.find(item => item.match(t.date));
-                    if (b) {
-                        if (t.type === 'INCOME') b.inVal += t.amount;
-                        else if (t.type === 'EXPENSE') b.outVal += t.amount;
-                    }
-                });
+                const totalIn = buckets.reduce((s, b) => s + b.inSum, 0);
+                const totalOut = buckets.reduce((s, b) => s + b.outSum, 0);
+                const net = totalIn - totalOut;
 
-                const periodIn = buckets.reduce((s, b) => s + b.inVal, 0);
-                const periodOut = buckets.reduce((s, b) => s + b.outVal, 0);
-                const periodNet = periodIn - periodOut;
-
-                document.getElementById('cf-period-in').textContent = this.formatIDR(periodIn);
-                document.getElementById('cf-period-out').textContent = this.formatIDR(periodOut);
-                document.getElementById('cf-period-net').textContent = (periodNet >= 0 ? '+' : '') + this.formatIDR(periodNet);
-
-                const netBadge = document.getElementById('cashflow-net-badge');
-                netBadge.textContent = (periodNet >= 0 ? 'Surplus ' : 'Defisit ') + this.formatIDR(Math.abs(periodNet));
-                netBadge.className = periodNet >= 0
+                document.getElementById('cf-period-in').textContent = this.formatIDR(totalIn);
+                document.getElementById('cf-period-out').textContent = this.formatIDR(totalOut);
+                document.getElementById('cf-period-net').textContent = (net >= 0 ? '+' : '') + this.formatIDR(net);
+                const badge = document.getElementById('cashflow-net-badge');
+                badge.textContent = (net >= 0 ? '+' : '') + this.formatIDR(net);
+                badge.className = net >= 0
                     ? 'px-2.5 py-1 rounded-full text-[10px] font-extrabold font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
                     : 'px-2.5 py-1 rounded-full text-[10px] font-extrabold font-mono bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300';
 
-                let runningBal = currentTotalBalance;
-                const balances = new Array(buckets.length).fill(0);
-                for (let i = buckets.length - 1; i >= 0; i--) {
-                    balances[i] = Math.max(0, runningBal);
-                    runningBal -= (buckets[i].inVal - buckets[i].outVal);
-                }
+                const maxVal = Math.max(1, ...buckets.flatMap(b => [b.inSum, b.outSum]));
+                const W = 320, H = 128, padB = 22, padT = 12;
+                const plotH = H - padB - padT;
+                const slotW = W / buckets.length;
+                const barW = Math.min(14, slotW * 0.3);
 
-                const maxFlow = Math.max(...buckets.map(b => Math.max(b.inVal, b.outVal)), 100000);
-                const maxBal = Math.max(...balances, 100000);
-
-                const svgW = 340;
-                const svgH = 138;
-                const padX = 22;
-                const chartBottom = 112;
-                const chartTop = 18;
-                const plotH = chartBottom - chartTop;
-                const slotW = (svgW - padX * 2) / buckets.length;
-
-                let barsSVG = '';
+                let barsSvg = '';
                 let linePoints = [];
-                let dotsSVG = '';
-                let labelsSVG = '';
+                let running = 0;
 
                 buckets.forEach((b, idx) => {
-                    const cx = padX + slotW * idx + slotW / 2;
-                    const inH = Math.max(b.inVal > 0 ? 4 : 0, (b.inVal / maxFlow) * (plotH * 0.85));
-                    const outH = Math.max(b.outVal > 0 ? 4 : 0, (b.outVal / maxFlow) * (plotH * 0.85));
+                    const cx = idx * slotW + slotW / 2;
+                    const inH = (b.inSum / maxVal) * plotH;
+                    const outH = (b.outSum / maxVal) * plotH;
+                    running += (b.inSum - b.outSum);
+                    const normTrend = Math.max(0.15, Math.min(0.92, 0.5 + (running / (maxVal * 2))));
+                    const py = padT + plotH * (1 - normTrend);
+                    linePoints.push(`${cx.toFixed(1)},${py.toFixed(1)}`);
 
-                    barsSVG += `<rect x="${cx - 10}" y="${chartBottom - inH}" width="8" height="${inH}" rx="3" fill="#10B981" opacity="0.88" />`;
-                    barsSVG += `<rect x="${cx + 2}" y="${chartBottom - outH}" width="8" height="${outH}" rx="3" fill="#BE1846" opacity="0.88" />`;
-
-                    const balY = chartBottom - ((balances[idx] / maxBal) * (plotH * 0.9));
-                    linePoints.push(`${cx.toFixed(1)},${balY.toFixed(1)}`);
-                    dotsSVG += `<circle cx="${cx.toFixed(1)}" cy="${balY.toFixed(1)}" r="3.4" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.3" />`;
-                    labelsSVG += `<text x="${cx.toFixed(1)}" y="130" text-anchor="middle" fill="#9CA3AF" font-size="9.5" font-weight="700">${b.label}</text>`;
+                    barsSvg += `
+                        <rect x="${(cx - barW - 1.5).toFixed(1)}" y="${(padT + plotH - inH).toFixed(1)}" width="${barW}" height="${Math.max(2, inH).toFixed(1)}" rx="3" fill="#10B981" />
+                        <rect x="${(cx + 1.5).toFixed(1)}" y="${(padT + plotH - outH).toFixed(1)}" width="${barW}" height="${Math.max(2, outH).toFixed(1)}" rx="3" fill="#9F1239" />
+                        <text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" font-weight="700" fill="#9CA3AF">${b.label}</text>
+                    `;
                 });
 
                 container.innerHTML = `
-                    <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-36 overflow-visible">
-                        <line x1="${padX - 6}" y1="${chartBottom}" x2="${svgW - padX + 6}" y2="${chartBottom}" stroke="rgba(156,163,175,0.28)" stroke-width="1" />
-                        ${barsSVG}
-                        <polyline fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${linePoints.join(' ')}" />
-                        ${dotsSVG}
-                        ${labelsSVG}
+                    <svg viewBox="0 0 ${W} ${H}" class="w-full h-32 overflow-visible">
+                        <line x1="0" y1="${padT + plotH}" x2="${W}" y2="${padT + plotH}" stroke="rgba(156,163,175,0.25)" stroke-width="1" />
+                        ${barsSvg}
+                        <polyline fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${linePoints.join(' ')}" />
                     </svg>
-                    <div class="flex items-center justify-center gap-4 text-[10px] font-bold text-stone-500 dark:text-stone-400 pt-1">
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Masuk</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-maroon-600"></span>Keluar</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Total Saldo</span>
+                    <div class="flex items-center justify-center gap-4 text-[10px] font-bold text-stone-500 mt-1">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Masuk</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-maroon-700"></span>Keluar</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-500"></span>Tren Saldo</span>
                     </div>
                 `;
             }
 
             renderOfflineDonutChart(txs) {
                 const container = document.getElementById('offline-donut-container');
+                if (!container) return;
                 const expenses = txs.filter(t => t.type === 'EXPENSE');
-                const totalExp = expenses.reduce((s, t) => s + t.amount, 0);
+                const totals = {};
+                expenses.forEach(e => { totals[e.category] = (totals[e.category] || 0) + e.amount; });
+                const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+                const totalExp = entries.reduce((s, e) => s + e[1], 0);
+                const palette = ['#881337', '#D97706', '#0D9488', '#BE1846', '#4F46E5', '#65A30D'];
 
-                if (totalExp === 0) {
-                    container.innerHTML = `<p class="text-xs text-stone-400 py-4 text-center w-full">Belum ada pengeluaran tercatat.</p>`;
+                if (!entries.length || totalExp <= 0) {
+                    container.innerHTML = `<p class="text-xs text-stone-400 py-4 text-center w-full">Belum ada pengeluaran bulan ini.</p>`;
                     return;
                 }
 
-                const grouped = {};
-                expenses.forEach(e => { grouped[e.category] = (grouped[e.category] || 0) + e.amount; });
-                const sorted = Object.entries(grouped).sort((a, b) => b[1] - a[1]);
-                const palette = ['#881337', '#BE1846', '#D97706', '#0D9488', '#4F46E5', '#64748B'];
-
-                let cumulativePercent = 0;
-                const radius = 36;
-                const circumference = 2 * Math.PI * radius;
-
-                const circlesSVG = sorted.map(([cat, val], idx) => {
+                const r = 42, c = 2 * Math.PI * r;
+                let offset = 0;
+                const circles = entries.slice(0, 6).map(([cat, val], idx) => {
                     const pct = val / totalExp;
-                    const strokeDasharray = `${pct * circumference} ${circumference}`;
-                    const strokeDashoffset = -cumulativePercent * circumference;
-                    cumulativePercent += pct;
-                    const color = palette[idx % palette.length];
-                    return `<circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="${color}" stroke-width="14" stroke-dasharray="${strokeDasharray}" stroke-dashoffset="${strokeDashoffset}" />`;
+                    const dash = pct * c;
+                    const seg = `<circle cx="55" cy="55" r="${r}" fill="transparent" stroke="${palette[idx % palette.length]}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${(c - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
+                    offset += dash;
+                    return seg;
                 }).join('');
 
-                const legendHTML = sorted.slice(0, 4).map(([cat, val], idx) => {
+                const legends = entries.slice(0, 5).map(([cat, val], idx) => {
                     const pct = Math.round((val / totalExp) * 100);
                     return `
-                        <div class="flex items-center justify-between text-xs gap-2">
-                            <div class="flex items-center gap-2 truncate">
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span class="flex items-center gap-1.5 truncate text-stone-700 dark:text-stone-200 font-semibold">
                                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span>
-                                <span class="truncate text-stone-600 dark:text-stone-300 font-medium">${cat}</span>
-                            </div>
-                            <span class="font-bold font-mono text-maroon-950 dark:text-white shrink-0">${pct}%</span>
+                                <span class="truncate">${cat}</span>
+                            </span>
+                            <span class="font-mono font-bold text-stone-500 shrink-0">${pct}%</span>
                         </div>
                     `;
                 }).join('');
 
                 container.innerHTML = `
                     <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                        <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">${circlesSVG}</svg>
+                        <svg viewBox="0 0 110 110" class="w-28 h-28 -rotate-90">${circles}</svg>
                         <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                            <span class="text-[9px] font-bold text-stone-400 uppercase">Total</span>
-                            <span class="text-[11px] font-extrabold text-maroon-900 dark:text-amber-300">${Math.round(totalExp / 1000)}rb</span>
+                            <span class="text-[9px] font-bold text-stone-400">TOTAL</span>
+                            <span class="text-[10px] font-extrabold font-mono text-maroon-950 dark:text-white">${Math.round(totalExp / 1000)}rb</span>
                         </div>
                     </div>
-                    <div class="flex-1 w-full space-y-2">${legendHTML}</div>
+                    <div class="flex-1 w-full space-y-1.5">${legends}</div>
                 `;
             }
 
@@ -1595,26 +1898,34 @@
                 const toAcc = tx.toAccountId ? this.accounts.find(a => a.id === tx.toAccountId) : null;
                 const member = this.members.find(m => m.id === tx.memberId);
 
+                let iconBg = 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400';
                 let color = 'text-rose-600 dark:text-rose-400';
-                let sign = '-';
-                let iconBg = 'bg-rose-50 dark:bg-rose-950/60 text-rose-600';
                 let symbol = '↑';
+                let sign = '-';
 
                 if (tx.type === 'INCOME') {
+                    iconBg = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400';
                     color = 'text-emerald-600 dark:text-emerald-400';
-                    sign = '+';
-                    iconBg = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600';
                     symbol = '↓';
+                    sign = '+';
                 } else if (tx.type === 'TRANSFER') {
-                    color = 'text-maroon-800 dark:text-amber-300';
-                    sign = '⇄ ';
                     iconBg = 'bg-maroon-50 dark:bg-maroon-900/50 text-maroon-800 dark:text-amber-300';
+                    color = 'text-maroon-800 dark:text-amber-300';
                     symbol = '⇄';
+                    sign = '';
                 }
 
                 const bankText = tx.type === 'TRANSFER' && toAcc
                     ? `${acc?.bank || ''} → ${toAcc.bank}`
                     : `${acc?.bank || 'Akun'} • ${tx.category}`;
+
+                const badges = [];
+                if (tx.photo) {
+                    badges.push(`<button type="button" onclick="event.stopPropagation(); app.viewTxPhoto('${tx.id}')" class="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-[9px] font-extrabold">📷 Foto</button>`);
+                }
+                if (tx.barcode) {
+                    badges.push(`<span class="px-1.5 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[9px] font-mono">║▌ ${tx.barcode}</span>`);
+                }
 
                 return `
                     <div class="px-4 py-3 flex items-center justify-between gap-2.5 hover:bg-cream-50/70 dark:hover:bg-maroon-950/30 transition-colors">
@@ -1623,6 +1934,7 @@
                             <div class="min-w-0">
                                 <p class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">${tx.note}</p>
                                 <p class="text-[10px] text-stone-400 truncate mt-0.5">${member ? member.icon : ''} ${bankText} • ${tx.date}</p>
+                                ${badges.length ? `<div class="flex items-center gap-1.5 mt-1 flex-wrap">${badges.join('')}</div>` : ''}
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -1634,189 +1946,13 @@
                 `;
             }
 
-            renderAccountsView() {
-                const accounts = this.getFilteredAccounts();
-                const maxBal = Math.max(...accounts.map(a => a.balance), 1);
-
-                document.getElementById('offline-bank-bars').innerHTML = accounts.map(acc => {
-                    const pct = Math.max(6, Math.round((acc.balance / maxBal) * 100));
-                    return `
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-xs font-bold">
-                                <span class="text-stone-700 dark:text-stone-200">${acc.bank} — ${acc.name}</span>
-                                <span class="font-mono text-maroon-900 dark:text-amber-300">${this.formatIDR(acc.balance)}</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-cream-100 dark:bg-[#16070B] rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-maroon-800 to-amber-600 rounded-full" style="width:${pct}%"></div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                document.getElementById('all-accounts-list').innerHTML = accounts.map(acc => `
-                    <div class="bg-white dark:bg-[#230B12] p-3.5 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-3">
-                        ${this.buildMobileBankCard(acc, false)}
-                        <div class="flex items-center justify-between px-1 text-xs">
-                            <button onclick="app.openAccountModal('${acc.id}')" class="font-bold text-stone-600 dark:text-stone-300">✎ Ubah Rekening</button>
-                            <div class="flex items-center gap-3">
-                                <button onclick="app.openTransactionModal('TRANSFER', '${acc.id}')" class="font-bold text-maroon-800 dark:text-amber-300">⇄ Transfer</button>
-                                <button onclick="app.deleteAccount('${acc.id}')" class="text-rose-600 font-semibold">Hapus</button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
+            viewTxPhoto(txId) {
+                const tx = this.transactions.find(t => t.id === txId);
+                if (!tx || !tx.photo) return;
+                document.getElementById('viewer-photo-img').src = tx.photo;
+                document.getElementById('viewer-photo-caption').textContent = `${tx.note} (${this.formatIDR(tx.amount)}) • ${tx.date}`;
+                this.openModal('modal-photo-viewer');
             }
-
-            renderTransactionsView() {
-                const q = document.getElementById('filter-search').value.toLowerCase();
-                const accId = document.getElementById('filter-account').value;
-                const type = document.getElementById('filter-type').value;
-
-                let list = this.getFilteredTransactions();
-                if (q) list = list.filter(t => t.note.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
-                if (accId !== 'ALL') list = list.filter(t => t.accountId === accId || t.toAccountId === accId);
-                if (type !== 'ALL') list = list.filter(t => t.type === type);
-
-                list = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
-                const box = document.getElementById('full-transactions-list');
-                box.innerHTML = list.length
-                    ? list.map(tx => this.buildMobileTxItem(tx, true)).join('')
-                    : `<p class="p-8 text-center text-xs text-stone-400">Tidak ada mutasi yang cocok.</p>`;
-            }
-
-            renderBudgetsView() {
-                const expenses = this.getFilteredTransactions().filter(t => t.type === 'EXPENSE');
-                document.getElementById('budgets-list').innerHTML = this.budgets.map(b => {
-                    const spent = expenses.filter(t => t.category === b.category).reduce((s, t) => s + t.amount, 0);
-                    const pct = Math.min(100, Math.round((spent / b.limit) * 100));
-                    const barColor = pct >= 90 ? 'bg-rose-600' : (pct >= 70 ? 'bg-amber-500' : 'bg-emerald-600');
-                    return `
-                        <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <h4 class="text-xs font-extrabold text-maroon-950 dark:text-white">${b.category}</h4>
-                                <span class="text-[11px] font-extrabold text-maroon-800 dark:text-amber-300">${pct}%</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-cream-100 dark:bg-[#16070B] rounded-full overflow-hidden">
-                                <div class="${barColor} h-full rounded-full" style="width:${pct}%"></div>
-                            </div>
-                            <div class="flex justify-between text-[11px] text-stone-500 font-mono">
-                                <span>Terpakai: ${this.formatIDR(spent)}</span>
-                                <span>Pagu: ${this.formatIDR(b.limit)}</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                document.getElementById('family-members-list').innerHTML = this.members.map(m => {
-                    const tot = this.accounts.filter(a => a.ownerId === m.id).reduce((s, a) => s + a.balance, 0);
-                    return `
-                        <div class="bg-white dark:bg-[#230B12] p-4 rounded-2xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <span class="text-2xl">${m.icon}</span>
-                                <div>
-                                    <p class="text-sm font-extrabold text-maroon-950 dark:text-white">${m.name}</p>
-                                    <p class="text-[11px] text-stone-400">${m.role}</p>
-                                </div>
-                            </div>
-                            <p class="text-xs font-extrabold font-mono text-maroon-800 dark:text-amber-300">${this.formatIDR(tot)}</p>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // ================= MODALS, SETTINGS & CRUD =================
-            openModal(id) {
-                const el = document.getElementById(id);
-                el.classList.remove('hidden');
-                el.classList.add('flex');
-            }
-
-            closeModal(id) {
-                const el = document.getElementById(id);
-                el.classList.add('hidden');
-                el.classList.remove('flex');
-            }
-
-            openSettingsModal(defaultTab = 'categories') {
-                this.renderSettingsLists();
-                this.switchSettingsTab(defaultTab);
-                this.openModal('modal-settings');
-            }
-
-            switchSettingsTab(tab) {
-                document.querySelectorAll('.spanel').forEach(p => p.classList.add('hidden'));
-                document.getElementById(`spanel-${tab}`).classList.remove('hidden');
-
-                document.querySelectorAll('.stab-btn').forEach(btn => {
-                    const isAct = btn.id === `stab-${tab}`;
-                    btn.className = isAct
-                        ? 'stab-btn py-2 rounded-xl text-[11px] font-extrabold bg-maroon-800 text-white shadow-xs'
-                        : 'stab-btn py-2 rounded-xl text-[11px] font-bold text-stone-500';
-                });
-            }
-
-            renderSettingsLists() {
-                const expBox = document.getElementById('settings-expense-cats');
-                const incBox = document.getElementById('settings-income-cats');
-                const memBox = document.getElementById('settings-members-list');
-                if (!expBox) return;
-
-                expBox.innerHTML = (this.categories.EXPENSE || []).map((cat, idx) => `
-                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-cream-50 dark:bg-[#16070B] border border-maroon-100/70 dark:border-maroon-900/40 text-xs">
-                        <span class="font-semibold text-stone-700 dark:text-stone-200">${cat}</span>
-                        <button type="button" onclick="app.deleteCategory('EXPENSE', ${idx})" class="text-rose-600 font-bold px-2 py-0.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50">Hapus</button>
-                    </div>
-                `).join('');
-
-                incBox.innerHTML = (this.categories.INCOME || []).map((cat, idx) => `
-                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-cream-50 dark:bg-[#16070B] border border-maroon-100/70 dark:border-maroon-900/40 text-xs">
-                        <span class="font-semibold text-stone-700 dark:text-stone-200">${cat}</span>
-                        <button type="button" onclick="app.deleteCategory('INCOME', ${idx})" class="text-rose-600 font-bold px-2 py-0.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50">Hapus</button>
-                    </div>
-                `).join('');
-
-                memBox.innerHTML = this.members.map(m => `
-                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white dark:bg-[#230B12] border border-maroon-100/60 dark:border-maroon-900/40 text-xs">
-                        <span class="font-bold">${m.icon} ${m.name} <span class="text-stone-400 font-normal">(${m.role})</span></span>
-                        ${this.members.length > 1 ? `<button type="button" onclick="app.deleteMember('${m.id}')" class="text-rose-600 font-bold">Hapus</button>` : ''}
-                    </div>
-                `).join('');
-            }
-
-            addCategory(e) {
-                e.preventDefault();
-                const type = document.getElementById('new-cat-type').value;
-                const name = document.getElementById('new-cat-name').value.trim();
-                if (!name) return;
-                if (!this.categories[type]) this.categories[type] = [];
-                if (this.categories[type].some(c => c.toLowerCase() === name.toLowerCase())) {
-                    this.showToast('Nama kategori sudah ada!', true);
-                    return;
-                }
-                this.categories[type].push(name);
-                document.getElementById('new-cat-name').value = '';
-                this.refreshAll();
-                this.showToast(`Kategori "${name}" berhasil ditambahkan!`);
-            }
-
-            deleteCategory(type, index) {
-                if ((this.categories[type] || []).length <= 1) {
-                    this.showToast('Minimal harus tersisa 1 kategori.', true);
-                    return;
-                }
-                const removed = this.categories[type].splice(index, 1)[0];
-                this.refreshAll();
-                this.showToast(`Kategori "${removed}" dihapus.`);
-            }
-
-            deleteMember(memberId) {
-                if (this.members.length <= 1) return;
-                this.members = this.members.filter(m => m.id !== memberId);
-                if (this.selectedMemberFilter === memberId) this.selectedMemberFilter = 'ALL';
-                this.refreshAll();
-                this.showToast('Anggota keluarga dihapus.');
-            }
-
             openTransactionModal(type = 'EXPENSE', accId = null) {
                 document.getElementById('tx-edit-id').value = '';
                 document.getElementById('modal-tx-title').textContent = 'Catat Keuangan Keluarga';
@@ -1824,6 +1960,8 @@
                 document.getElementById('btn-delete-tx-modal').classList.add('hidden');
                 document.getElementById('tx-amount').value = '';
                 document.getElementById('tx-note').value = '';
+                document.getElementById('tx-barcode').value = '';
+                this.clearTxAttachment();
                 document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
 
                 this.setTxType(type);
@@ -1858,33 +1996,10 @@
                     document.getElementById('tx-member').value = tx.memberId;
                 }
                 document.getElementById('tx-note').value = tx.note;
+                document.getElementById('tx-barcode').value = tx.barcode || '';
+                document.getElementById('tx-photo-data').value = tx.photo || '';
+                this.updateTxAttachmentUI();
                 this.openModal('modal-transaction');
-            }
-
-            setTxType(type) {
-                document.getElementById('tx-type').value = type;
-                document.querySelectorAll('.tx-type-tab').forEach(btn => {
-                    btn.className = 'tx-type-tab py-2 rounded-xl text-xs font-semibold text-stone-500';
-                });
-                document.getElementById(`tab-tx-${type}`).className = 'tx-type-tab py-2 rounded-xl text-xs font-extrabold bg-maroon-800 text-white shadow-xs';
-
-                const isTransfer = type === 'TRANSFER';
-                document.getElementById('tx-to-account-wrapper').classList.toggle('hidden', !isTransfer);
-                document.getElementById('tx-cat-member-wrapper').classList.toggle('hidden', isTransfer);
-                document.getElementById('label-tx-account').textContent = isTransfer ? 'Dari Rekening' : 'Rekening / Dompet';
-                if (!isTransfer) this.updateTxCategoryOptions(type);
-            }
-
-            revertTransactionEffect(tx) {
-                const src = this.accounts.find(a => a.id === tx.accountId);
-                if (!src) return;
-                if (tx.type === 'EXPENSE') src.balance += tx.amount;
-                else if (tx.type === 'INCOME') src.balance -= tx.amount;
-                else if (tx.type === 'TRANSFER') {
-                    src.balance += tx.amount;
-                    const dst = this.accounts.find(a => a.id === tx.toAccountId);
-                    if (dst) dst.balance -= tx.amount;
-                }
             }
 
             saveTransaction(e) {
@@ -1892,7 +2007,10 @@
                 const editId = document.getElementById('tx-edit-id').value;
                 const type = document.getElementById('tx-type').value;
                 const amount = this.parseCurrencyInput(document.getElementById('tx-amount').value);
-                if (amount <= 0) { this.showToast('Masukkan nominal yang valid!', true); return; }
+                if (amount <= 0) {
+                    this.showToast('Nominal harus lebih dari 0!', true);
+                    return;
+                }
 
                 const date = document.getElementById('tx-date').value;
                 const accountId = document.getElementById('tx-account').value;
@@ -1900,6 +2018,8 @@
                 const category = type === 'TRANSFER' ? 'Transfer Antar Akun' : document.getElementById('tx-category').value;
                 const memberId = document.getElementById('tx-member').value;
                 const note = document.getElementById('tx-note').value.trim();
+                const barcode = document.getElementById('tx-barcode').value.trim();
+                const photo = document.getElementById('tx-photo-data').value || '';
 
                 if (type === 'TRANSFER' && accountId === toAccountId) {
                     this.showToast('Rekening tujuan harus berbeda!', true);
@@ -1917,7 +2037,7 @@
                 if (type === 'TRANSFER') {
                     const dst = this.accounts.find(a => a.id === toAccountId);
                     src.balance -= amount;
-                    dst.balance += amount;
+                    if (dst) dst.balance += amount;
                 } else if (type === 'EXPENSE') src.balance -= amount;
                 else if (type === 'INCOME') src.balance += amount;
 
@@ -1927,7 +2047,8 @@
                         this.transactions[idx] = {
                             id: editId, date, type, amount, accountId,
                             toAccountId: type === 'TRANSFER' ? toAccountId : null,
-                            category, memberId: type === 'TRANSFER' ? src.ownerId : memberId, note
+                            category, memberId: type === 'TRANSFER' ? src.ownerId : memberId, note,
+                            barcode, photo
                         };
                     }
                     this.showToast('Catatan diperbarui & saldo disesuaikan!');
@@ -1935,16 +2056,824 @@
                     this.transactions.unshift({
                         id: 'tx_' + Date.now(), date, type, amount, accountId,
                         toAccountId: type === 'TRANSFER' ? toAccountId : null,
-                        category, memberId: type === 'TRANSFER' ? src.ownerId : memberId, note
+                        category, memberId: type === 'TRANSFER' ? src.ownerId : memberId, note,
+                        barcode, photo
                     });
-                    this.showToast('Alhamdulillah, catatan tersimpan!');
+                    this.showToast('Alhamdulillah, catatan & lampiran tersimpan!');
                 }
 
                 e.target.reset();
                 document.getElementById('tx-edit-id').value = '';
+                this.clearTxAttachment();
                 document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
                 this.closeModal('modal-transaction');
                 this.refreshAll();
+            }
+
+            revertTransactionEffect(tx) {
+                const src = this.accounts.find(a => a.id === tx.accountId);
+                if (!src) return;
+                if (tx.type === 'EXPENSE') src.balance += tx.amount;
+                else if (tx.type === 'INCOME') src.balance -= tx.amount;
+                else if (tx.type === 'TRANSFER') {
+                    src.balance += tx.amount;
+                    const dst = this.accounts.find(a => a.id === tx.toAccountId);
+                    if (dst) dst.balance -= tx.amount;
+                }
+            }
+
+            // ================= KAMERA FOTO STRUK & BARCODE SCANNER (WEB-TO-APK) =================
+            compressImageFile(file, maxW = 720, callback) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        callback(canvas.toDataURL('image/jpeg', 0.72));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            handleTxPhotoInput(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                this.compressImageFile(file, 720, (dataUrl) => {
+                    document.getElementById('tx-photo-data').value = dataUrl;
+                    this.updateTxAttachmentUI();
+                    this.showToast('Foto bukti mutasi berhasil dilampirkan!');
+                });
+            }
+
+            clearTxAttachment() {
+                document.getElementById('tx-photo-data').value = '';
+                const img = document.getElementById('tx-photo-img');
+                if (img) img.src = '';
+                this.updateTxAttachmentUI();
+            }
+
+            updateTxAttachmentUI() {
+                const photo = document.getElementById('tx-photo-data').value;
+                const barcode = document.getElementById('tx-barcode').value.trim();
+                const wrap = document.getElementById('tx-attachment-preview');
+                const img = document.getElementById('tx-photo-img');
+                const lbl = document.getElementById('tx-barcode-label');
+
+                if (!photo && !barcode) {
+                    wrap.classList.add('hidden');
+                    return;
+                }
+                wrap.classList.remove('hidden');
+                if (photo) {
+                    img.src = photo;
+                    img.classList.remove('hidden');
+                } else {
+                    img.classList.add('hidden');
+                }
+                lbl.textContent = [photo ? 'Foto Nota Siap' : '', barcode ? `Barcode: ${barcode}` : ''].filter(Boolean).join(' • ');
+            }
+
+            async openBarcodeScanner() {
+                this.openModal('modal-scanner');
+                const statusEl = document.getElementById('scanner-status-text');
+                const videoEl = document.getElementById('scanner-video');
+                document.getElementById('manual-barcode-input').value = '';
+
+                try {
+                    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                        statusEl.textContent = 'Kamera tidak tersedia di mode pratinjau. Silakan ketik kode manual di bawah.';
+                        return;
+                    }
+                    this.scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                    videoEl.srcObject = this.scannerStream;
+                    statusEl.textContent = 'Kamera aktif — arahkan ke barcode / QR...';
+
+                    if ('BarcodeDetector' in window) {
+                        const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'qr_code', 'code_128', 'upc_a', 'upc_e'] });
+                        this.scannerInterval = setInterval(async () => {
+                            try {
+                                const codes = await detector.detect(videoEl);
+                                if (codes && codes.length > 0) {
+                                    const rawVal = codes[0].rawValue;
+                                    this.applyScannedCode(rawVal);
+                                }
+                            } catch (err) {}
+                        }, 500);
+                    } else {
+                        statusEl.textContent = 'Kamera aktif. Jika perangkat belum mendukung auto-scan, ketik kode di bawah.';
+                    }
+                } catch (err) {
+                    statusEl.textContent = 'Izin kamera belum diberikan atau tidak tersedia. Masukkan kode secara manual.';
+                }
+            }
+
+            applyManualBarcode() {
+                const code = document.getElementById('manual-barcode-input').value.trim();
+                if (!code) return;
+                this.applyScannedCode(code);
+            }
+
+            applyScannedCode(code) {
+                document.getElementById('tx-barcode').value = code;
+                const noteInput = document.getElementById('tx-note');
+                if (!noteInput.value.trim()) {
+                    noteInput.value = `Produk / Nota #${code}`;
+                }
+                this.updateTxAttachmentUI();
+                this.closeBarcodeScanner();
+                this.showToast(`Barcode terdeteksi: ${code}`);
+            }
+
+            closeBarcodeScanner() {
+                if (this.scannerInterval) {
+                    clearInterval(this.scannerInterval);
+                    this.scannerInterval = null;
+                }
+                if (this.scannerStream) {
+                    this.scannerStream.getTracks().forEach(track => track.stop());
+                    this.scannerStream = null;
+                }
+                const videoEl = document.getElementById('scanner-video');
+                if (videoEl) videoEl.srcObject = null;
+                this.closeModal('modal-scanner');
+            }
+
+            // ================= DIARY HARIAN UMMI (GRATIS MAKS. 30, PRO BEBAS) =================
+            renderDiaryView() {
+                const box = document.getElementById('diary-entries-list');
+                const quotaBadge = document.getElementById('diary-quota-badge');
+                if (quotaBadge) {
+                    quotaBadge.textContent = this.isPro
+                        ? `Kuota Diary: ${this.diaryEntries.length} Catatan (PRO Bebas ∞)`
+                        : `Kuota Diary: ${this.diaryEntries.length} / ${FREE_MAX_DIARY} Catatan (Gratis)`;
+                }
+                if (!box) return;
+                const q = (document.getElementById('diary-search')?.value || '').toLowerCase();
+                let list = [...this.diaryEntries].sort((a, b) => new Date(b.date) - new Date(a.date));
+                if (q) list = list.filter(d => d.title.toLowerCase().includes(q) || d.content.toLowerCase().includes(q));
+
+                if (!list.length) {
+                    box.innerHTML = `<div class="bg-white dark:bg-[#230B12] p-8 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 text-center text-xs text-stone-400">Belum ada catatan diary. Ketuk <strong>+ Tulis</strong> untuk mulai menulis.</div>`;
+                    return;
+                }
+
+                box.innerHTML = list.map(d => `
+                    <article class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-full bg-maroon-50 dark:bg-maroon-900/50 text-maroon-900 dark:text-amber-200 text-[10px] font-extrabold">${d.mood}</span>
+                            <span class="text-[10px] font-mono text-stone-400">${d.date}</span>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-maroon-950 dark:text-white">${d.title}</h3>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">${d.content}</p>
+                        ${d.photo ? `<img src="${d.photo}" alt="Foto Diary" class="w-full max-h-52 object-cover rounded-2xl border border-maroon-100 dark:border-maroon-800">` : ''}
+                        <div class="flex justify-end gap-2 pt-1 border-t border-maroon-50 dark:border-maroon-900/40 text-[11px]">
+                            <button type="button" onclick="app.openDiaryModal('${d.id}')" class="font-bold text-maroon-800 dark:text-amber-300">✎ Ubah</button>
+                            <button type="button" onclick="app.deleteDiary('${d.id}')" class="font-bold text-rose-600">Hapus</button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            openDiaryModal(diaryId = null) {
+                if (!diaryId && !this.isPro && this.diaryEntries.length >= FREE_MAX_DIARY) {
+                    this.showToast(`Batas ${FREE_MAX_DIARY} catatan diary gratis tercapai. Aktifkan PRO untuk tak terbatas!`, true);
+                    this.openActivationModal();
+                    return;
+                }
+                if (diaryId) {
+                    const d = this.diaryEntries.find(item => item.id === diaryId);
+                    if (!d) return;
+                    document.getElementById('diary-edit-id').value = d.id;
+                    document.getElementById('modal-diary-title').textContent = 'Ubah Catatan Diary';
+                    document.getElementById('diary-date').value = d.date;
+                    document.getElementById('diary-mood').value = d.mood;
+                    document.getElementById('diary-title').value = d.title;
+                    document.getElementById('diary-content').value = d.content;
+                    document.getElementById('diary-photo-data').value = d.photo || '';
+                    const prev = document.getElementById('diary-photo-preview');
+                    if (d.photo) { prev.src = d.photo; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); }
+                } else {
+                    document.getElementById('diary-edit-id').value = '';
+                    document.getElementById('modal-diary-title').textContent = 'Tulis Diary Harian Ummi';
+                    document.getElementById('diary-date').value = new Date().toISOString().split('T')[0];
+                    document.getElementById('diary-mood').value = '🤲 Bersyukur';
+                    document.getElementById('diary-title').value = '';
+                    document.getElementById('diary-content').value = '';
+                    document.getElementById('diary-photo-data').value = '';
+                    document.getElementById('diary-photo-preview').classList.add('hidden');
+                }
+                this.openModal('modal-diary');
+            }
+
+            handleDiaryPhotoInput(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                this.compressImageFile(file, 720, (dataUrl) => {
+                    document.getElementById('diary-photo-data').value = dataUrl;
+                    const prev = document.getElementById('diary-photo-preview');
+                    prev.src = dataUrl;
+                    prev.classList.remove('hidden');
+                });
+            }
+
+            saveDiary(e) {
+                e.preventDefault();
+                const editId = document.getElementById('diary-edit-id').value;
+                if (!editId && !this.isPro && this.diaryEntries.length >= FREE_MAX_DIARY) {
+                    this.closeModal('modal-diary');
+                    this.showToast(`Maksimal ${FREE_MAX_DIARY} diary untuk versi Gratis!`, true);
+                    this.openActivationModal();
+                    return;
+                }
+                const date = document.getElementById('diary-date').value;
+                const mood = document.getElementById('diary-mood').value;
+                const title = document.getElementById('diary-title').value.trim();
+                const content = document.getElementById('diary-content').value.trim();
+                const photo = document.getElementById('diary-photo-data').value || '';
+
+                if (editId) {
+                    const idx = this.diaryEntries.findIndex(d => d.id === editId);
+                    if (idx !== -1) this.diaryEntries[idx] = { id: editId, date, mood, title, content, photo };
+                    this.showToast('Catatan diary diperbarui!');
+                } else {
+                    this.diaryEntries.unshift({ id: 'd_' + Date.now(), date, mood, title, content, photo });
+                    this.showToast('Catatan diary berhasil disimpan!');
+                }
+                this.closeModal('modal-diary');
+                this.refreshAll();
+            }
+
+            deleteDiary(id) {
+                this.diaryEntries = this.diaryEntries.filter(d => d.id !== id);
+                this.refreshAll();
+                this.showToast('Catatan diary dihapus.');
+            }
+
+            // ================= KALENDER HAID, MASA SUBUR & PERKIRAAN LAHIR (HPL) =================
+            openCycleModal() {
+                document.getElementById('cycle-last-start').value = this.cycleSettings.lastPeriodStart;
+                document.getElementById('cycle-length').value = this.cycleSettings.cycleLength;
+                document.getElementById('cycle-period-days').value = this.cycleSettings.periodDays;
+                this.openModal('modal-cycle');
+            }
+
+            saveCycleSettings(e) {
+                e.preventDefault();
+                this.cycleSettings = {
+                    lastPeriodStart: document.getElementById('cycle-last-start').value,
+                    cycleLength: Number(document.getElementById('cycle-length').value) || 28,
+                    periodDays: Number(document.getElementById('cycle-period-days').value) || 7
+                };
+                this.closeModal('modal-cycle');
+                this.refreshAll();
+                this.showToast('Siklus haid, masa subur & HPL diperbarui!');
+            }
+
+            changeCycleMonth(delta) {
+                this.cycleViewDate = new Date(this.cycleViewDate.getFullYear(), this.cycleViewDate.getMonth() + delta, 1);
+                this.renderCycleView();
+            }
+
+            renderCycleView() {
+                const grid = document.getElementById('cycle-calendar-grid');
+                if (!grid) return;
+
+                const { lastPeriodStart, cycleLength, periodDays } = this.cycleSettings;
+                const lpDate = new Date(lastPeriodStart + 'T00:00:00');
+                const fmtShort = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+                const fmtFull = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+                const nextPeriod = new Date(lpDate);
+                nextPeriod.setDate(lpDate.getDate() + cycleLength);
+
+                const ovulationDate = new Date(nextPeriod);
+                ovulationDate.setDate(nextPeriod.getDate() - 14);
+
+                const fertileStart = new Date(ovulationDate);
+                fertileStart.setDate(ovulationDate.getDate() - 4);
+
+                const fertileEnd = new Date(ovulationDate);
+                fertileEnd.setDate(ovulationDate.getDate() + 1);
+
+                // Rumus Naegele untuk Perkiraan Hari Lahir (HPL): HPHT + 7 hari - 3 bulan + 1 tahun (+ penyesuaian siklus)
+                const hplDate = new Date(lpDate);
+                hplDate.setFullYear(lpDate.getFullYear() + 1);
+                hplDate.setMonth(lpDate.getMonth() - 3);
+                hplDate.setDate(lpDate.getDate() + 7 + (cycleLength - 28));
+
+                document.getElementById('cycle-next-period').textContent = fmtShort(nextPeriod);
+                document.getElementById('cycle-fertile-window').textContent = this.isPro ? `${fmtShort(fertileStart)} - ${fmtShort(fertileEnd)}` : 'PRO 🔒';
+                document.getElementById('cycle-due-date').textContent = fmtShort(hplDate);
+
+                const dashCycle = document.getElementById('dash-cycle-summary');
+                if (dashCycle) dashCycle.textContent = this.isPro ? `Subur: ${fmtShort(fertileStart)} - ${fmtShort(fertileEnd)}` : `Haid berikutnya: ${fmtShort(nextPeriod)}`;
+
+                const hplDetail = document.getElementById('cycle-hpl-detail');
+                if (hplDetail) {
+                    const ovuText = this.isPro ? `<strong class="text-emerald-600 dark:text-emerald-300">${fmtFull(ovulationDate)}</strong>` : `<strong>Khusus PRO 🔒</strong>`;
+                    hplDetail.innerHTML = `HPHT: <strong>${fmtFull(lpDate)}</strong> • Puncak Ovulasi: ${ovuText} • Estimasi Perkiraan Hari Lahir (HPL): <strong class="text-maroon-900 dark:text-amber-300">${fmtFull(hplDate)}</strong>.`;
+                }
+
+                const year = this.cycleViewDate.getFullYear();
+                const month = this.cycleViewDate.getMonth();
+                document.getElementById('cycle-calendar-month-label').textContent = new Date(year, month, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
+                const firstDayIdx = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const hplIso = hplDate.toISOString().split('T')[0];
+                const ovuIso = ovulationDate.toISOString().split('T')[0];
+
+                let cells = '';
+                for (let i = 0; i < firstDayIdx; i++) cells += `<div></div>`;
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const cur = new Date(year, month, day);
+                    const curIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const diffDays = Math.round((cur - lpDate) / 86400000);
+                    const cyclePos = ((diffDays % cycleLength) + cycleLength) % cycleLength;
+                    const ovuDayInCycle = cycleLength - 14;
+                    const isSelected = curIso === this.selectedCalendarDate;
+                    const noteObj = this.calendarNotes[curIso];
+                    const hasNote = Boolean(noteObj && (typeof noteObj === 'string' ? noteObj.trim() : ((noteObj.general || '').trim() || (noteObj.fertile || '').trim())));
+
+                    let cls = 'bg-cream-50 dark:bg-[#16070B] text-stone-700 dark:text-stone-300';
+                    if (curIso === hplIso) {
+                        cls = 'bg-amber-400 text-maroon-950 font-extrabold ring-2 ring-maroon-800';
+                    } else if (cyclePos >= 0 && cyclePos < periodDays) {
+                        cls = 'bg-rose-600 text-white font-extrabold';
+                    } else if (this.isPro && (curIso === ovuIso || cyclePos === ovuDayInCycle)) {
+                        cls = 'bg-teal-600 text-white font-extrabold ring-2 ring-amber-300';
+                    } else if (this.isPro && (cyclePos >= ovuDayInCycle - 4 && cyclePos <= ovuDayInCycle + 1)) {
+                        cls = 'bg-emerald-500 text-white font-bold';
+                    }
+
+                    const selectedRing = isSelected ? 'outline-2 outline-offset-1 outline-maroon-900 dark:outline-amber-300 scale-105' : '';
+                    const noteDot = (this.isPro && hasNote) ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 border border-maroon-950 mx-auto mt-0.5 block"></span>` : `<span class="h-1.5 mt-0.5 block"></span>`;
+
+                    cells += `<button type="button" onclick="app.selectCalendarDate('${curIso}')" class="py-1.5 rounded-xl text-xs transition-transform ${cls} ${selectedRing}"><span>${day}</span>${noteDot}</button>`;
+                }
+                grid.innerHTML = cells;
+                this.renderSelectedCalendarNoteBox();
+            }
+
+            selectCalendarDate(isoDate) {
+                this.selectedCalendarDate = isoDate;
+                this.renderCycleView();
+            }
+
+            renderSelectedCalendarNoteBox() {
+                const iso = this.selectedCalendarDate || new Date().toISOString().split('T')[0];
+                const lbl = document.getElementById('selected-cal-date-label');
+                const inputGen = document.getElementById('calendar-date-note-input');
+                const inputFert = document.getElementById('calendar-fertile-note-input');
+                const statusBadge = document.getElementById('selected-cal-status-badge');
+                const lockedOverlay = document.getElementById('cal-pro-locked-overlay');
+                const unlockedForm = document.getElementById('cal-pro-unlocked-form');
+                if (!lbl || !inputGen) return;
+
+                if (lockedOverlay && unlockedForm) {
+                    lockedOverlay.classList.toggle('hidden', this.isPro);
+                    unlockedForm.classList.toggle('hidden', !this.isPro);
+                }
+
+                const dObj = new Date(iso + 'T00:00:00');
+                lbl.textContent = dObj.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+                const rawEntry = this.calendarNotes[iso];
+                if (typeof rawEntry === 'string') {
+                    inputGen.value = rawEntry;
+                    if (inputFert) inputFert.value = '';
+                } else if (rawEntry && typeof rawEntry === 'object') {
+                    inputGen.value = rawEntry.general || '';
+                    if (inputFert) inputFert.value = rawEntry.fertile || '';
+                } else {
+                    inputGen.value = '';
+                    if (inputFert) inputFert.value = '';
+                }
+
+                const { lastPeriodStart, cycleLength, periodDays } = this.cycleSettings;
+                const lpDate = new Date(lastPeriodStart + 'T00:00:00');
+                const diffDays = Math.round((dObj - lpDate) / 86400000);
+                const cyclePos = ((diffDays % cycleLength) + cycleLength) % cycleLength;
+                const ovuDay = cycleLength - 14;
+
+                if (statusBadge) {
+                    if (cyclePos >= 0 && cyclePos < periodDays) statusBadge.textContent = `Status: Hari Haid ke-${cyclePos + 1}`;
+                    else if (this.isPro && cyclePos === ovuDay) statusBadge.textContent = 'Status: Puncak Ovulasi (Paling Subur)';
+                    else if (this.isPro && cyclePos >= ovuDay - 4 && cyclePos <= ovuDay + 1) statusBadge.textContent = 'Status: Jendela Masa Subur';
+                    else statusBadge.textContent = `Siklus hari ke-${cyclePos + 1}`;
+                }
+            }
+
+            saveCalendarDateNote() {
+                if (!this.isPro) {
+                    this.showToast('Catatan Kalender & Masa Subur khusus PRO!', true);
+                    this.openActivationModal();
+                    return;
+                }
+                const iso = this.selectedCalendarDate;
+                const general = document.getElementById('calendar-date-note-input').value.trim();
+                const fertile = document.getElementById('calendar-fertile-note-input').value.trim();
+                if (!general && !fertile) {
+                    delete this.calendarNotes[iso];
+                } else {
+                    this.calendarNotes[iso] = { general, fertile };
+                }
+                this.persistState();
+                this.renderCycleView();
+                this.showToast('Catatan kalender & masa subur PRO tersimpan!');
+            }
+
+            deleteCalendarDateNote() {
+                if (!this.isPro) {
+                    this.openActivationModal();
+                    return;
+                }
+                const iso = this.selectedCalendarDate;
+                delete this.calendarNotes[iso];
+                document.getElementById('calendar-date-note-input').value = '';
+                if (document.getElementById('calendar-fertile-note-input')) {
+                    document.getElementById('calendar-fertile-note-input').value = '';
+                }
+                this.persistState();
+                this.renderCycleView();
+                this.showToast('Catatan tanggal dihapus.');
+            }
+
+            setMemberFilter(memberId) {
+                this.selectedMemberFilter = memberId;
+                this.refreshAll();
+            }
+
+            getFilteredAccounts() {
+                if (this.selectedMemberFilter === 'ALL') return this.accounts;
+                return this.accounts.filter(a => a.ownerId === this.selectedMemberFilter);
+            }
+
+            getFilteredTransactions() {
+                if (this.selectedMemberFilter === 'ALL') return this.transactions;
+                return this.transactions.filter(t => t.memberId === this.selectedMemberFilter);
+            }
+
+            setCashflowPeriod(period) {
+                if (!this.isPro && (period === 'MONTHLY' || period === 'YEARLY')) {
+                    this.showToast('Grafik Bulanan & Tahunan khusus versi PRO!', true);
+                    this.openActivationModal();
+                    return;
+                }
+                this.cashflowPeriod = period;
+                this.updatePeriodButtonsUI();
+                this.renderOfflineCashflowChart();
+            }
+
+            updateTxCategoryOptions(type) {
+                const list = this.categories[type] || this.categories.EXPENSE || [];
+                const catEl = document.getElementById('tx-category');
+                if (catEl) {
+                    catEl.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join('');
+                }
+            }
+
+            populateDropdowns() {
+                const pillBar = document.getElementById('member-pill-bar');
+                if (pillBar) {
+                    const allActive = this.selectedMemberFilter === 'ALL';
+                    let pills = `<button type="button" onclick="app.setMemberFilter('ALL')" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0 transition-all ${allActive ? 'bg-amber-300 text-maroon-950 shadow-xs' : 'bg-white/10 text-maroon-100 hover:bg-white/20'}">👨‍👩‍👧‍👦 Semua</button>`;
+                    pills += this.members.map(m => {
+                        const act = this.selectedMemberFilter === m.id;
+                        return `<button type="button" onclick="app.setMemberFilter('${m.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 transition-all ${act ? 'bg-amber-300 text-maroon-950 shadow-xs' : 'bg-white/10 text-maroon-100 hover:bg-white/20'}">${m.icon} ${m.name}</button>`;
+                    }).join('');
+                    pillBar.innerHTML = pills;
+                }
+
+                const memberOpts = this.members.map(m => `<option value="${m.id}">${m.icon} ${m.name}</option>`).join('');
+                const txMember = document.getElementById('tx-member');
+                const accOwner = document.getElementById('acc-owner');
+                if (txMember) txMember.innerHTML = memberOpts;
+                if (accOwner) accOwner.innerHTML = memberOpts;
+
+                const accOpts = this.accounts.map(a => {
+                    const owner = this.members.find(m => m.id === a.ownerId)?.name || '';
+                    return `<option value="${a.id}">[${a.bank}] ${a.name} (${owner}) — ${this.formatIDR(a.balance)}</option>`;
+                }).join('');
+
+                const txAcc = document.getElementById('tx-account');
+                const txToAcc = document.getElementById('tx-to-account');
+                const filterAcc = document.getElementById('filter-account');
+                if (txAcc) txAcc.innerHTML = accOpts;
+                if (txToAcc) txToAcc.innerHTML = accOpts;
+                if (filterAcc) {
+                    const curFilter = filterAcc.value || 'ALL';
+                    filterAcc.innerHTML = `<option value="ALL">Semua Bank</option>` +
+                        this.accounts.map(a => `<option value="${a.id}">[${a.bank}] ${a.name}</option>`).join('');
+                    filterAcc.value = curFilter;
+                }
+
+                this.updateTxCategoryOptions(document.getElementById('tx-type')?.value || 'EXPENSE');
+
+                const budCat = document.getElementById('bud-category');
+                if (budCat) {
+                    budCat.innerHTML = (this.categories.EXPENSE || []).map(c => `<option value="${c}">${c}</option>`).join('');
+                }
+            }
+
+            refreshAll() {
+                this.persistState();
+                this.updateLicenseUI();
+                this.populateDropdowns();
+                this.renderDashboard();
+                this.renderAccountsView();
+                this.renderTransactionsView();
+                this.renderBudgetsView();
+                this.renderDiaryView();
+                this.renderCycleView();
+                this.renderSettingsLists();
+            }
+
+            buildMobileBankCard(acc, isCompact = true) {
+                const theme = BANK_THEMES[acc.bank] || BANK_THEMES.CASH;
+                const owner = this.members.find(m => m.id === acc.ownerId);
+                return `
+                    <div class="bg-gradient-to-br ${theme.bg} text-white p-4 rounded-2xl shadow-md relative overflow-hidden ${isCompact ? 'min-w-[235px] snap-start shrink-0' : 'w-full'} flex flex-col justify-between h-36">
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-extrabold tracking-wider uppercase">${theme.label}</span>
+                            <div class="w-6 h-4 rounded-xs bg-amber-200/80 border border-amber-300/60"></div>
+                        </div>
+                        <div class="relative z-10 my-1">
+                            <p class="text-[11px] text-white/80 truncate">${acc.name}</p>
+                            <p class="text-lg font-extrabold font-mono mt-0.5">${this.formatIDR(acc.balance)}</p>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] text-white/85 pt-2 border-t border-white/15 relative z-10">
+                            <span class="font-mono">•••• ${acc.last4 || '0000'} • ${owner ? owner.icon + ' ' + owner.name : 'Keluarga'}</span>
+                            <button type="button" onclick="app.openTransactionModal('EXPENSE', '${acc.id}')" class="px-2 py-0.5 rounded-md bg-white/20 hover:bg-white/30 font-bold">+ Catat</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderDashboard() {
+                const accounts = this.getFilteredAccounts();
+                const txs = this.getFilteredTransactions();
+
+                const totalBalance = accounts.reduce((s, a) => s + a.balance, 0);
+                const nowYm = new Date().toISOString().slice(0, 7);
+                const monthTxs = txs.filter(t => t.date.startsWith(nowYm));
+                const monthlyIncome = monthTxs.filter(t => t.type === 'INCOME').reduce((s, t) => s + t.amount, 0);
+                const monthlyExpense = monthTxs.filter(t => t.type === 'EXPENSE').reduce((s, t) => s + t.amount, 0);
+                const savePct = monthlyIncome > 0 ? Math.max(0, Math.round(((monthlyIncome - monthlyExpense) / monthlyIncome) * 100)) : 0;
+
+                document.getElementById('kpi-total-balance').textContent = this.formatIDR(totalBalance);
+                document.getElementById('kpi-account-count').textContent = `Terkumpul dari ${accounts.length} rekening bank & dompet`;
+                document.getElementById('kpi-monthly-income').textContent = this.formatIDR(monthlyIncome);
+                document.getElementById('kpi-monthly-expense').textContent = this.formatIDR(monthlyExpense);
+                document.getElementById('kpi-savings-badge').textContent = `Hemat ${savePct}%`;
+
+                const carousel = document.getElementById('dashboard-accounts-carousel');
+                if (carousel) {
+                    carousel.innerHTML = accounts.map(a => this.buildMobileBankCard(a, true)).join('');
+                }
+
+                this.renderOfflineCashflowChart();
+                this.renderOfflineDonutChart(monthTxs);
+
+                const dashDiary = document.getElementById('dash-diary-summary');
+                if (dashDiary) {
+                    dashDiary.textContent = `${this.diaryEntries.length} catatan harian tersimpan`;
+                }
+
+                const recentBox = document.getElementById('dashboard-recent-list');
+                if (recentBox) {
+                    const recentList = [...txs].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+                    recentBox.innerHTML = recentList.length
+                        ? recentList.map(tx => this.buildMobileTxItem(tx, false)).join('')
+                        : `<p class="p-6 text-center text-xs text-stone-400">Belum ada mutasi tercatat.</p>`;
+                }
+            }
+
+            renderAccountsView() {
+                const accounts = this.getFilteredAccounts();
+                const total = Math.max(1, accounts.reduce((s, a) => s + Math.max(0, a.balance), 0));
+                const barsEl = document.getElementById('offline-bank-bars');
+                if (barsEl) {
+                    barsEl.innerHTML = accounts.map(a => {
+                        const pct = Math.min(100, Math.round((Math.max(0, a.balance) / total) * 100));
+                        return `
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span>${a.bank} — ${a.name}</span>
+                                    <span class="font-mono">${this.formatIDR(a.balance)} (${pct}%)</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-cream-100 dark:bg-[#16070B] overflow-hidden">
+                                    <div class="h-full bg-maroon-800 dark:bg-amber-400 rounded-full" style="width:${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const listEl = document.getElementById('all-accounts-list');
+                if (listEl) {
+                    listEl.innerHTML = accounts.map(a => `
+                        <div class="bg-white dark:bg-[#230B12] p-3.5 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-3">
+                            ${this.buildMobileBankCard(a, false)}
+                            <div class="flex items-center justify-between px-1 text-xs">
+                                <button type="button" onclick="app.openAccountModal('${a.id}')" class="font-bold text-maroon-800 dark:text-amber-300">✎ Ubah Rekening</button>
+                                <button type="button" onclick="app.deleteAccount('${a.id}')" class="font-bold text-rose-600">Hapus</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            renderTransactionsView() {
+                const listEl = document.getElementById('full-transactions-list');
+                if (!listEl) return;
+                const q = (document.getElementById('filter-search')?.value || '').toLowerCase();
+                const accId = document.getElementById('filter-account')?.value || 'ALL';
+                const type = document.getElementById('filter-type')?.value || 'ALL';
+
+                let list = [...this.getFilteredTransactions()].sort((a, b) => new Date(b.date) - new Date(a.date));
+                if (q) list = list.filter(t => t.note.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || (t.barcode || '').toLowerCase().includes(q));
+                if (accId !== 'ALL') list = list.filter(t => t.accountId === accId || t.toAccountId === accId);
+                if (type !== 'ALL') list = list.filter(t => t.type === type);
+
+                listEl.innerHTML = list.length
+                    ? list.map(tx => this.buildMobileTxItem(tx, true)).join('')
+                    : `<p class="p-8 text-center text-xs text-stone-400">Tidak ada mutasi yang cocok dengan pencarian.</p>`;
+            }
+
+            renderBudgetsView() {
+                const listEl = document.getElementById('budgets-list');
+                if (listEl) {
+                    const expenses = this.getFilteredTransactions().filter(t => t.type === 'EXPENSE');
+                    listEl.innerHTML = this.budgets.map(b => {
+                        const spent = expenses.filter(t => t.category === b.category).reduce((s, t) => s + t.amount, 0);
+                        const pct = Math.min(100, Math.round((spent / b.limit) * 100));
+                        const barCls = pct >= 90 ? 'bg-rose-600' : (pct >= 70 ? 'bg-amber-500' : 'bg-emerald-600');
+                        return `
+                            <div class="bg-white dark:bg-[#230B12] p-4 rounded-3xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-xs font-extrabold text-maroon-950 dark:text-white">${b.category}</p>
+                                    <span class="text-[11px] font-extrabold font-mono text-maroon-800 dark:text-amber-300">${pct}%</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-cream-100 dark:bg-[#16070B] overflow-hidden">
+                                    <div class="h-full ${barCls} rounded-full transition-all" style="width:${pct}%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-stone-500 font-mono">
+                                    <span>Terpakai: ${this.formatIDR(spent)}</span>
+                                    <span>Pagu: ${this.formatIDR(b.limit)}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const memListEl = document.getElementById('family-members-list');
+                if (memListEl) {
+                    memListEl.innerHTML = this.members.map(m => {
+                        const bal = this.accounts.filter(a => a.ownerId === m.id).reduce((s, a) => s + a.balance, 0);
+                        return `
+                            <div class="bg-white dark:bg-[#230B12] p-3.5 rounded-2xl border border-maroon-100 dark:border-maroon-900/50 shadow-soft flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-xl bg-maroon-50 dark:bg-maroon-900/50 flex items-center justify-center text-xl">${m.icon}</span>
+                                    <div>
+                                        <p class="text-xs font-extrabold text-maroon-950 dark:text-white">${m.name}</p>
+                                        <p class="text-[10px] text-stone-400">${m.role}</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold font-mono text-maroon-800 dark:text-amber-300">${this.formatIDR(bal)}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            renderSettingsLists() {
+                const expEl = document.getElementById('settings-expense-cats');
+                const incEl = document.getElementById('settings-income-cats');
+                const memEl = document.getElementById('settings-members-list');
+
+                if (expEl) {
+                    expEl.innerHTML = (this.categories.EXPENSE || []).map(c => `
+                        <div class="flex items-center justify-between bg-cream-50 dark:bg-[#16070B] px-3 py-2 rounded-xl border border-maroon-100 dark:border-maroon-900/50 text-xs">
+                            <span class="font-semibold">${c}</span>
+                            <button type="button" onclick="app.deleteCategory('EXPENSE', '${c.replace(/'/g, "\\'")}')" class="text-rose-600 font-bold text-[11px]">Hapus</button>
+                        </div>
+                    `).join('');
+                }
+                if (incEl) {
+                    incEl.innerHTML = (this.categories.INCOME || []).map(c => `
+                        <div class="flex items-center justify-between bg-cream-50 dark:bg-[#16070B] px-3 py-2 rounded-xl border border-maroon-100 dark:border-maroon-900/50 text-xs">
+                            <span class="font-semibold">${c}</span>
+                            <button type="button" onclick="app.deleteCategory('INCOME', '${c.replace(/'/g, "\\'")}')" class="text-rose-600 font-bold text-[11px]">Hapus</button>
+                        </div>
+                    `).join('');
+                }
+                if (memEl) {
+                    memEl.innerHTML = this.members.map(m => `
+                        <div class="flex items-center justify-between bg-white dark:bg-[#230B12] px-3 py-2 rounded-xl border border-maroon-100 dark:border-maroon-900/50 text-xs">
+                            <span>${m.icon} <strong>${m.name}</strong> (${m.role})</span>
+                            ${this.members.length > 1 ? `<button type="button" onclick="app.deleteMember('${m.id}')" class="text-rose-600 font-bold text-[11px]">Hapus</button>` : ''}
+                        </div>
+                    `).join('');
+                }
+            }
+
+            openSettingsModal(tab = 'categories') {
+                this.switchSettingsTab(tab);
+                this.openModal('modal-settings');
+            }
+
+            switchSettingsTab(tab) {
+                document.querySelectorAll('.spanel').forEach(p => p.classList.add('hidden'));
+                const panel = document.getElementById(`spanel-${tab}`);
+                if (panel) panel.classList.remove('hidden');
+
+                document.querySelectorAll('.stab-btn').forEach(b => {
+                    const active = b.id === `stab-${tab}`;
+                    b.className = active
+                        ? 'stab-btn py-2 rounded-xl text-[11px] font-extrabold bg-maroon-800 text-white shadow-xs'
+                        : 'stab-btn py-2 rounded-xl text-[11px] font-bold text-stone-500';
+                });
+            }
+
+            addCategory(e) {
+                e.preventDefault();
+                const type = document.getElementById('new-cat-type').value;
+                const name = document.getElementById('new-cat-name').value.trim();
+                if (!name) return;
+                if (!this.categories[type]) this.categories[type] = [];
+                if (this.categories[type].includes(name)) {
+                    this.showToast('Kategori tersebut sudah ada!', true);
+                    return;
+                }
+                this.categories[type].push(name);
+                document.getElementById('new-cat-name').value = '';
+                this.refreshAll();
+                this.showToast(`Kategori "${name}" ditambahkan!`);
+            }
+
+            deleteCategory(type, name) {
+                if ((this.categories[type] || []).length <= 1) {
+                    this.showToast('Minimal tersisa 1 kategori.', true);
+                    return;
+                }
+                this.categories[type] = this.categories[type].filter(c => c !== name);
+                this.refreshAll();
+                this.showToast('Kategori dihapus.');
+            }
+
+            deleteMember(id) {
+                if (this.members.length <= 1) return;
+                this.members = this.members.filter(m => m.id !== id);
+                if (this.selectedMemberFilter === id) this.selectedMemberFilter = 'ALL';
+                this.refreshAll();
+                this.showToast('Anggota keluarga dihapus.');
+            }
+
+            openModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+
+            closeModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+
+            setTxType(type) {
+                document.getElementById('tx-type').value = type;
+                document.querySelectorAll('.tx-type-tab').forEach(btn => {
+                    btn.className = 'tx-type-tab py-2 rounded-xl text-xs font-semibold text-stone-500';
+                });
+                const activeBtn = document.getElementById(`tab-tx-${type}`);
+                if (activeBtn) {
+                    activeBtn.className = 'tx-type-tab py-2 rounded-xl text-xs font-extrabold bg-maroon-800 text-white shadow-xs';
+                }
+                const toWrap = document.getElementById('tx-to-account-wrapper');
+                const catWrap = document.getElementById('tx-cat-member-wrapper');
+                const accLbl = document.getElementById('label-tx-account');
+                if (type === 'TRANSFER') {
+                    toWrap.classList.remove('hidden');
+                    catWrap.classList.add('hidden');
+                    accLbl.textContent = 'Dari Rekening';
+                } else {
+                    toWrap.classList.add('hidden');
+                    catWrap.classList.remove('hidden');
+                    accLbl.textContent = 'Rekening / Dompet';
+                    this.updateTxCategoryOptions(type);
+                }
             }
 
             deleteEditingTransaction() {
@@ -2103,17 +3032,30 @@
                     this.openActivationModal();
                     return;
                 }
+                const savedLicense = localStorage.getItem(LICENSE_KEY_STORAGE) || '';
+                const savedPhoto = localStorage.getItem(LOGO_PHOTO_KEY) || '';
                 const data = JSON.stringify({
-                    members: this.members, accounts: this.accounts, budgets: this.budgets,
-                    transactions: this.transactions, categories: this.categories, themeVariant: this.themeVariant
+                    app: 'DompetUmmiPRO',
+                    deviceId: this.deviceId,
+                    proCertificate: savedLicense,
+                    logoPhoto: savedPhoto,
+                    members: this.members,
+                    accounts: this.accounts,
+                    budgets: this.budgets,
+                    transactions: this.transactions,
+                    categories: this.categories,
+                    themeVariant: this.themeVariant,
+                    diaryEntries: this.diaryEntries,
+                    cycleSettings: this.cycleSettings,
+                    calendarNotes: this.calendarNotes
                 }, null, 2);
                 const blob = new Blob([data], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `Backup_Dompet_Ummi_${new Date().toISOString().split('T')[0]}.json`;
+                a.download = `Backup_Dompet_Ummi_PRO_${new Date().toISOString().split('T')[0]}.json`;
                 a.click();
-                this.showToast('Backup JSON berhasil diunduh!');
+                this.showToast('Backup Data + Sertifikat Kunci PRO diunduh!');
             }
 
             restoreJSON(event) {
@@ -2130,9 +3072,25 @@
                             this.transactions = parsed.transactions;
                             this.categories = parsed.categories || this.categories;
                             this.themeVariant = parsed.themeVariant || this.themeVariant;
+                            this.diaryEntries = parsed.diaryEntries || this.diaryEntries;
+                            this.cycleSettings = parsed.cycleSettings || this.cycleSettings;
+                            this.calendarNotes = parsed.calendarNotes || this.calendarNotes;
+                            if (parsed.logoPhoto) {
+                                try { localStorage.setItem(LOGO_PHOTO_KEY, parsed.logoPhoto); } catch (err) {}
+                                this.loadLogoPhoto();
+                            }
+
+                            if (parsed.proCertificate) {
+                                const expected = this.generateActivationKeyForDevice(this.deviceId);
+                                if (parsed.proCertificate.trim().toUpperCase() === expected) {
+                                    try { localStorage.setItem(LICENSE_KEY_STORAGE, expected); } catch (err) {}
+                                    this.isPro = true;
+                                }
+                            }
+
                             this.applyThemeVariant();
                             this.refreshAll();
-                            this.showToast('Data berhasil dipulihkan!');
+                            this.showToast(this.isPro ? 'Data & Lisensi PRO berhasil dipulihkan!' : 'Data transaksi berhasil dipulihkan!');
                         }
                     } catch (err) { this.showToast('Format file backup tidak valid!', true); }
                 };
@@ -2148,6 +3106,9 @@
                 this.transactions = def.transactions;
                 this.categories = def.categories;
                 this.themeVariant = def.themeVariant;
+                this.diaryEntries = def.diaryEntries;
+                this.cycleSettings = def.cycleSettings;
+                this.calendarNotes = def.calendarNotes;
                 this.applyThemeVariant();
                 this.refreshAll();
                 this.showToast('Data dikembalikan ke pengaturan awal.');
